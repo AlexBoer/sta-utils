@@ -1,5 +1,9 @@
 const AWARD_TYPES = ["award", "medal"];
 const SPECIES_AND_ROLE_TYPES = ["speciesability", "role"];
+const STARSHIP_SPECIAL_RULE_TYPES = [
+  "starshipspecialrule",
+  "starshipservicerecord",
+];
 
 export function prepareLcarsTalentGroups(context) {
   const isAward = (item) => AWARD_TYPES.includes(item.system?.talenttype?.typeenum);
@@ -70,6 +74,51 @@ export function prepareLcarsTalentGroups(context) {
           : speciesLabel;
     if (!hasSpecies) speciesAndRole.icon = "fa-user-tie";
   }
+
+  context.talentGroups = groups;
+  context.showTalentsSubheader = groups.length >= 2;
+}
+
+export function prepareLcarsStarshipTalentGroups(context) {
+  const localize = (key) => game.i18n.localize(key);
+  const talents = context.items.filter((item) => item.type === "talent");
+  const starshipTalents = talents.filter((item) =>
+    STARSHIP_SPECIAL_RULE_TYPES.includes(item.system?.talenttype?.typeenum),
+  );
+  const hasSpecialRule = starshipTalents.some(
+    (item) => item.system?.talenttype?.typeenum === "starshipspecialrule",
+  );
+  const hasServiceRecord = starshipTalents.some(
+    (item) => item.system?.talenttype?.typeenum === "starshipservicerecord",
+  );
+  const specialRuleGroup = {
+    cls: "starship-special-rules",
+    icon: "fa-shield-alt",
+    label:
+      hasSpecialRule && hasServiceRecord
+        ? localize("sta-utils.talentUses.starshipSpecialRuleAndServiceRecord")
+        : hasServiceRecord
+          ? localize("sta-utils.talentUses.starshipServiceRecord")
+          : localize("sta-utils.talentUses.starshipSpecialRules"),
+    items: starshipTalents,
+  };
+  const regularTalents = talents.filter(
+    (item) =>
+      !STARSHIP_SPECIAL_RULE_TYPES.includes(item.system?.talenttype?.typeenum),
+  );
+  const groups = [
+    ...(starshipTalents.length ? [specialRuleGroup] : []),
+    ...(regularTalents.length
+      ? [
+          {
+            cls: "talents",
+            icon: "fa-star",
+            label: localize("sta-utils.starshipCreator.talents.title"),
+            items: regularTalents,
+          },
+        ]
+      : []),
+  ];
 
   context.talentGroups = groups;
   context.showTalentsSubheader = groups.length >= 2;

@@ -10,7 +10,6 @@ import {
 } from "./character-metadata.mjs";
 import {
   getBrowserPreset,
-  getBrowserPresets,
   getBrowserNavigation,
   getDefaultBrowserSelection,
   getTypeConfig,
@@ -104,7 +103,6 @@ export class CompendiumBrowserApp extends Base {
     this._fieldFilters = {};
     this._filtersExpanded = false;
     this._pendingInputFocus = null;
-    this._presetId = "";
     this._compact = false;
     this._reqCategory = "all";
     this._reqValue = "all";
@@ -134,7 +132,6 @@ export class CompendiumBrowserApp extends Base {
     const namedPreset = preset.preset ? getBrowserPreset(preset.preset) : null;
     const resolvedPreset = { ...(namedPreset ?? {}), ...preset };
     this._resetState();
-    this._presetId = namedPreset?.id ?? "";
     const documentName = ["Actor", "Item", "RollTable"].includes(
       resolvedPreset.documentName,
     )
@@ -182,7 +179,6 @@ export class CompendiumBrowserApp extends Base {
     this._fieldFilters = {};
     this._filtersExpanded = false;
     this._pendingInputFocus = null;
-    this._presetId = "";
     this._compact = false;
     this._reqCategory = "all";
     this._reqValue = "all";
@@ -286,17 +282,19 @@ export class CompendiumBrowserApp extends Base {
     const talentContext = isTalentView
       ? this._prepareTalentFilterContext()
       : null;
+    const fieldFilters = this._prepareFieldFilters(config.filters);
+    const talentTypeFilter = isTalentView
+      ? fieldFilters.find((filter) => filter.key === "system.talenttype.typeenum")
+      : null;
+    const additionalFieldFilters = fieldFilters.filter(
+      (filter) => filter !== talentTypeFilter,
+    );
 
     return {
       ...context,
       navigation,
       isGM: Boolean(game.user?.isGM),
       compact: this._compact,
-      presets: getBrowserPresets().map((preset) => ({
-        id: preset.id,
-        label: t(preset.label),
-        selected: preset.id === this._presetId,
-      })),
       selectedLabel:
         navigation
           .find((group) => group.id === this._selection.documentName)
@@ -326,9 +324,10 @@ export class CompendiumBrowserApp extends Base {
         )?.label ?? "",
       talentShowReqMin: isNumericTalentRequirement(this._reqCategory),
       talentReqMin: this._reqMin,
-      hasFieldFilters: config.filters.length > 0,
+      talentTypeFilter,
+      hasFieldFilters: additionalFieldFilters.length > 0,
       filtersExpanded: this._filtersExpanded,
-      fieldFilters: this._prepareFieldFilters(config.filters),
+      fieldFilters: additionalFieldFilters,
       records,
       loading: this._loading,
       errors: this._errors,
@@ -379,12 +378,6 @@ export class CompendiumBrowserApp extends Base {
         this.render({ force: true });
       });
     });
-    root
-      .querySelector("[data-role='preset']")
-      ?.addEventListener("change", (event) => {
-        const presetId = event.currentTarget.value;
-        this.open(presetId ? { preset: presetId } : {});
-      });
     root.querySelectorAll("[data-character-category]").forEach((button) => {
       button.addEventListener("click", () => {
         this._characterCategory = button.dataset.characterCategory;
@@ -792,8 +785,9 @@ export class CompendiumBrowserApp extends Base {
 
   _matchesFieldFilters(record, filters) {
     for (const filter of filters) {
+      const rawValue = foundry.utils.getProperty(record.row, filter.key);
       const raw =
-        foundry.utils.getProperty(record.row, filter.key) ??
+        (filter.emptyAsDefault && rawValue === "" ? undefined : rawValue) ??
         filter.defaultValue;
       if (["select", "combobox"].includes(filter.type)) {
         const selected = this._fieldFilters[`${filter.key}:value`];

@@ -1687,8 +1687,7 @@ body {
     grid-column: 1;
   }
 
-  .section.belongings .header.row.belongings-row .image i,
-  .section.talents .header.row.belongings-row .image i {
+  .section.belongings .header.row.belongings-row .image i {
     font-size: 0.85rem;
   }
 
@@ -1698,8 +1697,7 @@ body {
     padding-left: 4px;
   }
 
-  .section.belongings .header.row.belongings-row .image,
-  .section.talents .header.row.belongings-row .image {
+  .section.belongings .header.row.belongings-row .image {
     text-align: center;
   }
 
@@ -2538,6 +2536,7 @@ body {
   .section.talents .header.row.belongings-awards,
   .section.talents .header.row.belongings-role,
   .section.talents .header.row.belongings-species-ability,
+  .section.talents .header.row.belongings-starship-special-rules,
   .section.talents .header.row.belongings-talents {
     color: var(--lcars-text-on-belongings-colheader, var(--lcars-text-on-belongings, var(--lcars-text-on-primary, var(--lcars-text-title, var(--lcars-text-dark))))) !important;
     background: var(--lcars-titlebar-belongings-colheader, var(--lcars-titlebar-belongings, var(--lcars-titlebar-talents, var(--lcars-lilac)))) !important;
@@ -2546,34 +2545,9 @@ body {
   .section.talents .header.row.belongings-awards *,
   .section.talents .header.row.belongings-role *,
   .section.talents .header.row.belongings-species-ability *,
+  .section.talents .header.row.belongings-starship-special-rules *,
   .section.talents .header.row.belongings-talents * {
     color: inherit !important;
-  }
-
-  .section.talents .header.row.belongings-row {
-    min-height: 0 !important;
-    height: auto !important;
-    padding-block: 0 !important;
-    line-height: 1 !important;
-    font-size: 0.55rem !important;
-  }
-
-  .section.talents .header.row.belongings-row .image {
-    height: auto !important;
-    margin-block: 0 !important;
-    line-height: 1 !important;
-  }
-
-  .section.talents .header.row.belongings-row .image i {
-    font-size: 0.55rem !important;
-    line-height: 1 !important;
-  }
-
-  .section.talents .header.row.belongings-row .two-column-with-roll-primary {
-    font-size: 0.55rem !important;
-    line-height: 1 !important;
-    padding-block: 0 !important;
-    margin-block: 0 !important;
   }
 
   /* Keep the systems block Name – Mod – Breaches header row */
@@ -5036,14 +5010,77 @@ body.sta-lcars-opaque-bg .officers-log-sheet {
   color: #191813 !important;
 }
 
-.character-sheet.sta-lcars-sheet
+:is(.character-sheet, .starship-sheet).sta-lcars-sheet
   .section.talents
+  .sta-lcars-items
+  > .header.row.belongings-row,
+.starship-sheet.sta-lcars-sheet
+  .section.belongings
   .sta-lcars-items
   > .header.row.belongings-row {
   border-radius: 4px !important;
   box-sizing: border-box;
   margin-inline: 4px !important;
   width: calc(100% - 8px) !important;
+}
+
+:is(.character-sheet, .starship-sheet).sta-lcars
+  .section.talents .header.row.belongings-row,
+.starship-sheet.sta-lcars
+  .section.belongings .header.row.belongings-row {
+  font-weight: 700;
+}
+
+:is(.character-sheet, .starship-sheet).sta-lcars
+  .section.talents .header.row.belongings-row .image,
+.starship-sheet.sta-lcars
+  .section.belongings .header.row.belongings-row .image {
+  text-align: center;
+}
+
+:is(.character-sheet, .starship-sheet).sta-lcars
+  .section.talents .header.row.belongings-row .image i,
+.starship-sheet.sta-lcars
+  .section.belongings .header.row.belongings-row .image i {
+  font-size: 0.85rem;
+}
+
+.starship-sheet.sta-lcars .section:is(.talents, .belongings) > .title {
+  margin-bottom: 4px;
+}
+
+.starship-sheet.sta-lcars
+  .section:is(.talents, .belongings) .header.row.belongings-row {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.starship-sheet.sta-lcars
+  .section.talents .header.row.belongings-row .two-column-with-roll-primary {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+
+.starship-sheet.sta-lcars.sta-lcars-sheet
+  .section.belongings .header.row.belongings-row {
+  padding-right: 6px;
+}
+
+.starship-sheet.sta-lcars-sheet
+  .section.belongings .header.row.belongings-row .control.create {
+  flex: 0 0 22px;
+  justify-content: center;
+  margin-left: auto;
+  padding: 0;
+  width: 22px;
+}
+
+.starship-sheet.sta-lcars-sheet
+  .section.belongings .header.row.belongings-row .control.create i {
+  margin: 0;
 }
 
 /* Let the lower section grow with its tab content instead of shrinking to the

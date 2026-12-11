@@ -37,8 +37,7 @@ function _findUntappedTalent(actor) {
   return findTalents(actor).find((item) => {
     const name = item.name.trim();
     return (
-      /^untapped\s+potential\b/i.test(name) &&
-      _extractAttribute(name) !== null
+      /^untapped\s+potential\b/i.test(name) && _extractAttribute(name) !== null
     );
   });
 }
@@ -112,7 +111,9 @@ function _appendButtonToCard(message, root) {
       const talentItem = _findUntappedTalent(actor);
       const chosen = _extractAttribute(talentItem?.name);
       if (!actor || !chosen) {
-        throw new Error("Actor or labeled Untapped Potential talent is missing.");
+        throw new Error(
+          "Actor or labeled Untapped Potential talent is missing.",
+        );
       }
       const attrValue = actor.system?.attributes?.[chosen]?.value;
       if (!Number.isFinite(Number(attrValue))) {
@@ -127,9 +128,9 @@ function _appendButtonToCard(message, root) {
 
       let outcome;
       if (rolled <= attrValue) {
-        outcome = `<span class="greentext">Rolled ${rolled} vs ${attrLabel} ${attrValue} — 1 Momentum should be added to the pool.</span>`;
+        outcome = `<span class="greentext">Rolled ${rolled} vs ${attrLabel} ${attrValue} — +1 Momentum.</span>`;
       } else {
-        outcome = `<span class="redtext">Rolled ${rolled} vs ${attrLabel} ${attrValue} — Increase Threat by 1 instead.</span>`;
+        outcome = `<span class="redtext">Rolled ${rolled} vs ${attrLabel} ${attrValue} — +1 Threat.</span>`;
       }
 
       // Post result to chat so everyone sees it

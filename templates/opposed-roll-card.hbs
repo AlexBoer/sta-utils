@@ -1,0 +1,25 @@
+<div class="sta-utils-chat-card sta-utils-chat-card--orange opposed-roll-card">
+  <div class="opposed-roll-card-heading">
+    <h3><i class="fa-solid fa-swords"></i> {{title}}</h3>
+    <span class="opposed-roll-card-status">{{statusLabel}}</span>
+  </div>
+  <p class="opposed-roll-card-meta">{{labels.versus}} <strong>{{initiatorName}}</strong></p>
+
+  {{#if hasDifficulty}}
+  <div class="opposed-roll-difficulty">
+    <span>{{labels.difficulty}}</span>
+    <strong>{{difficulty}}</strong>
+  </div>
+  {{else}}
+  <p class="opposed-roll-waiting">{{labels.waiting}}</p>
+  {{/if}}
+
+  <div class="opposed-roll-card-actions">
+    <button type="button" class="sta-utils-momentum-spend-btn-small" data-opposed-action="open">
+      <i class="fa-solid {{#if resolved}}fa-list{{else}}fa-user-plus{{/if}}"></i> {{labels.open}}
+    </button>
+    <button type="button" class="sta-utils-momentum-spend-btn-small opposed-roll-delete-button" data-opposed-action="delete">
+      <i class="fa-solid fa-trash"></i> {{labels.deleteRoll}}
+    </button>
+  </div>
+</div>

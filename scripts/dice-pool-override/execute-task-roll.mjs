@@ -131,14 +131,27 @@ export async function runMiddleware(
  *   message with the correct speaker so that portrait modules (e.g.
  *   Character Chat Selector) display the right character.
  * @param {Actor}   [opts.starship]   - The starship being used (for ship assist or if actor is a ship)
- * @returns {Promise<void>}
+ * @param {boolean} [opts.captureResult=false] - Await and return the chat
+ *   message plus its fully calculated roll data.
+ * @returns {Promise<{rollData: object, chatMessage: ChatMessage}|void>}
  */
 export async function executeTaskRoll(
   taskData,
-  { isShipAssist, actor, starship },
+  { isShipAssist, actor, starship, captureResult = false },
 ) {
   const STARoll = window.STARoll;
   const staRoll = new STARoll();
+  let capturedRollData = null;
+  let capturedChatMessage = null;
+  let capturedChatMessagePromise = null;
+  if (captureResult) {
+    const sendToChat = staRoll.sendToChat.bind(staRoll);
+    staRoll.sendToChat = (rollData) => {
+      capturedRollData = rollData;
+      capturedChatMessagePromise = sendToChat(rollData);
+      return capturedChatMessagePromise;
+    };
+  }
 
   const reputationTarget = Number(taskData.reputationValue ?? 0) || 0;
 
@@ -228,6 +241,57 @@ export async function executeTaskRoll(
         );
       }
     }
+  }
+
+  if (captureResult) {
+    capturedChatMessage = await capturedChatMessagePromise;
+    if (!capturedRollData || !capturedChatMessage) {
+      throw new Error("The task roll did not produce a captured chat result.");
+    }
+    if (
+      isShipAssist &&
+      capturedRollData?.rollType === "npc" &&
+      (capturedRollData.crewSuccess == null ||
+        capturedRollData.shipSuccess == null)
+    ) {
+      const crewResult = await staRoll._taskResult({
+        customResults: capturedRollData.diceOutcome ?? [],
+        checkTarget: capturedRollData.checkTarget,
+        complicationMinimumValue:
+          capturedRollData.complicationMinimumValue,
+        disDepTarget: capturedRollData.disDepTarget,
+        usingFocus: capturedRollData.usingFocus,
+        usingDedicatedFocus: capturedRollData.usingDedicatedFocus,
+        isReroll: true,
+      });
+      const shipResult = await staRoll._taskResult({
+        customResults: capturedRollData.shipdiceOutcome ?? [],
+        checkTarget: capturedRollData.checkTargetship,
+        complicationMinimumValue:
+          capturedRollData.shipComplicationMinimumValue ??
+          capturedRollData.complicationMinimumValue,
+        disDepTarget: capturedRollData.shipdisDepTarget,
+        usingFocus: true,
+        isReroll: true,
+      });
+      capturedRollData.crewSuccess = crewResult.success;
+      capturedRollData.shipSuccess = shipResult.success;
+      capturedRollData.crewComplication = crewResult.complication;
+      capturedRollData.shipComplication = shipResult.complication;
+    }
+    return {
+      rollData: capturedRollData,
+      chatMessage: capturedChatMessage,
+      assist: capturedRollData?.shipSuccess != null
+        ? {
+            starship,
+            crewSuccesses: capturedRollData.crewSuccess,
+            shipSuccesses: capturedRollData.shipSuccess,
+            crewComplications: capturedRollData.crewComplication ?? 0,
+            shipComplications: capturedRollData.shipComplication ?? 0,
+          }
+        : null,
+    };
   }
 }
 
@@ -331,6 +395,10 @@ async function _splitAssistRoll(staRoll, taskData) {
       diceOutcome: crewData.diceOutcome,
       shipdiceOutcome: shipData.diceOutcome,
       success: combineAssistSuccesses(crewData.success, shipData.success),
+      crewSuccess: crewData.success,
+      shipSuccess: shipData.success,
+      crewComplication: crewData.complication,
+      shipComplication: shipData.complication,
       checkTarget: crewData.checkTarget,
       checkTargetship: shipData.checkTarget,
       disDepTarget: crewData.disDepTarget,

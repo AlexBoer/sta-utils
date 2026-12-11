@@ -1236,7 +1236,9 @@ export class NPCBuilderApp extends fapi.HandlebarsApplicationMixin(
       .querySelector("[data-action='browse-equipment']")
       ?.addEventListener("click", () => void this._openEquipmentPicker());
 
-    for (const btn of html.querySelectorAll(".npc-loadout-btn")) {
+    for (const btn of html.querySelectorAll(
+      "[data-panel='equipment'] .npc-loadout-btn[data-loadout]",
+    )) {
       btn.addEventListener("click", () => {
         const loadout = this._getEquipmentLoadouts()[
           parseInt(btn.dataset.loadout)
@@ -1256,8 +1258,19 @@ export class NPCBuilderApp extends fapi.HandlebarsApplicationMixin(
           })
           .map((item) => String(item?.uuid ?? ""))
           .filter(Boolean);
+        if (!uuids.length) {
+          ui.notifications?.warn?.(
+            `No items for the "${loadout.name}" preset were found in the configured equipment compendium.`,
+          );
+          return;
+        }
         const set = new Set(this._wizardState.selectedEquipment);
-        for (const uuid of uuids) set.add(uuid);
+        // Applying a fully selected preset removes it again.
+        if (uuids.every((uuid) => set.has(uuid))) {
+          for (const uuid of uuids) set.delete(uuid);
+        } else {
+          for (const uuid of uuids) set.add(uuid);
+        }
         this._wizardState.selectedEquipment = [...set];
         this.render();
       });

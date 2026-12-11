@@ -38,12 +38,11 @@
         <h1>{{selectedLabel}}</h1>
         <span>{{visibleCount}} / {{totalCount}} {{localize "sta-utils.compendiumBrowser.results"}}</span>
       </div>
-      <label class="sta-compendium-browser__preset">
-        <span>{{localize "sta-utils.compendiumBrowser.preset"}}</span>
-        <select data-role="preset">
-          <option value="">{{localize "sta-utils.compendiumBrowser.presets.custom"}}</option>
-          {{#each presets as |preset|}}
-          <option value="{{preset.id}}" {{#if preset.selected}}selected{{/if}}>{{preset.label}}</option>
+      <label class="sta-compendium-browser__compendium">
+        <span>{{localize "sta-utils.talentPicker.compendium"}}</span>
+        <select data-role="compendium">
+          {{#each compendiums as |compendium|}}
+          <option value="{{compendium.id}}" {{#if compendium.selected}}selected{{/if}}>{{compendium.label}}</option>
           {{/each}}
         </select>
       </label>
@@ -71,15 +70,18 @@
             {{/each}}
           </select>
         </label>
+        {{#if isTalentView}}
+        {{#if talentTypeFilter}}
         <label>
-          <span>{{localize "sta-utils.talentPicker.compendium"}}</span>
-          <select data-role="compendium">
-            {{#each compendiums as |compendium|}}
-            <option value="{{compendium.id}}" {{#if compendium.selected}}selected{{/if}}>{{compendium.label}}</option>
+          <span>{{talentTypeFilter.label}}</span>
+          <select data-field-filter="{{talentTypeFilter.key}}" data-filter-slot="value">
+            <option value="">{{localize "sta-utils.compendiumBrowser.filters.any"}}</option>
+            {{#each talentTypeFilter.options as |option|}}
+            <option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
             {{/each}}
           </select>
         </label>
-        {{#if isTalentView}}
+        {{/if}}
         <label>
           <span>{{talentLabels.requirement}}</span>
           <select data-role="req-category">

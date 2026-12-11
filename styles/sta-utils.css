@@ -1,6 +1,33 @@
 @import url("https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap");
 
+.sta-select-species-btn.sta-inline-sheet-btn {
+  background: none;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 0.78em;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+}
+
+.theme-light .sta-select-species-btn.sta-inline-sheet-btn {
+  border-color: rgba(0, 0, 0, 0.3);
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.sta-select-species-btn.sta-inline-sheet-btn:hover,
+.sta-select-species-btn.sta-inline-sheet-btn:focus-visible {
+  border-color: goldenrod;
+  color: goldenrod;
+}
+
 /* -------------------------------------------- */
 /*  STA Utilities — Module Styles               */
 /* -------------------------------------------- */
@@ -227,14 +254,16 @@
   padding: 10px 14px;
 
   h3 {
-    font-family: "Antonio", "Roboto Condensed", sans-serif;
-    font-size: 1.1rem;
+    font-family: "Roboto Condensed", sans-serif;
+    font-size: 0.95rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.35px;
+    line-height: 1.15;
     color: var(--card-accent);
     margin: 0 0 4px 0;
     border: none;
+    overflow-wrap: anywhere;
 
     i { margin-right: 6px; }
   }
@@ -4915,13 +4944,13 @@ input.selector.attribute.sta-fatigued-attribute {
   min-width: 0;
 }
 
-.sta-compendium-browser__preset {
+.sta-compendium-browser__compendium {
   display: grid;
   gap: 3px;
   min-width: 160px;
 }
 
-.sta-compendium-browser__preset span {
+.sta-compendium-browser__compendium span {
   font-size: 0.72rem;
   opacity: 0.72;
 }
@@ -10279,6 +10308,743 @@ input.selector.attribute.sta-fatigued-attribute {
   opacity: 0.25;
   margin-right: 5px;
   font-size: 0.85em;
+}
+
+/* ── Opposed rolls reuse the Roll Request visual language ──────────────── */
+.opposed-roll-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(155, 143, 194, 0.18);
+}
+
+.opposed-roll-columns {
+  display: grid;
+  grid-template-columns: minmax(330px, 0.8fr) minmax(430px, 1.2fr);
+  min-height: 420px;
+}
+
+.opposed-roll-join-column,
+.opposed-roll-results-column {
+  min-width: 0;
+}
+
+.opposed-roll-join-column {
+  border-right: 1px solid rgba(155, 143, 194, 0.22);
+}
+
+.opposed-roll-join-column > .rr-buttons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+
+.opposed-roll-join-column > .rr-buttons .rr-btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding-inline: 10px;
+  white-space: normal;
+  text-align: center;
+}
+
+.opposed-roll-section-buttons {
+  margin: 10px -14px -10px;
+  padding-inline: 14px;
+}
+
+.opposed-roll-section-buttons,
+.opposed-roll-section-buttons .rr-btn {
+  width: auto;
+}
+
+.opposed-roll-manual-section {
+  cursor: default;
+}
+
+.opposed-roll-manual-section > summary {
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.opposed-roll-manual-section > summary::-webkit-details-marker {
+  color: var(--lcars-orange, #f1a43c);
+}
+
+.opposed-roll-manual-section > .rr-hint {
+  margin-top: 8px;
+}
+
+.opposed-roll-results-column {
+  padding: 14px;
+  overflow-y: auto;
+  max-height: min(75vh, 760px);
+  background: rgba(155, 143, 194, 0.035);
+}
+
+.opposed-roll-results-column .opposed-roll-summary {
+  margin-top: 0;
+}
+
+.opposed-roll-empty-results {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgba(240, 184, 114, 0.45);
+  text-align: center;
+}
+
+.opposed-roll-empty-results i {
+  color: rgba(155, 143, 194, 0.45);
+  font-size: 2rem;
+}
+
+.opposed-roll-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid rgba(155, 143, 194, 0.3);
+  border-radius: 8px;
+  background: rgba(155, 143, 194, 0.06);
+  color: #f0b872;
+  font-family: "Roboto Condensed", sans-serif;
+
+  &::placeholder {
+    color: rgba(240, 184, 114, 0.62);
+    opacity: 1;
+  }
+}
+
+.opposed-roll-role-pills {
+  grid-template-columns: 1fr 1fr;
+
+  .rr-pill {
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    white-space: pre-line;
+    text-align: center;
+    line-height: 1.15;
+  }
+}
+
+.opposed-roll-summary {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(155, 143, 194, 0.25);
+  border-radius: 10px;
+  background: rgba(155, 143, 194, 0.06);
+}
+
+.opposed-roll-summary > p {
+  margin: 4px 0 8px;
+  color: rgba(240, 184, 114, 0.7);
+}
+
+.opposed-roll-results-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.opposed-roll-results-title > strong {
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.opposed-roll-result-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.opposed-roll-result-actions .rr-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+}
+
+.opposed-roll-participants-label {
+  color: rgba(240, 184, 114, 0.6);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.opposed-roll-participants {
+  display: grid;
+  gap: 4px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opposed-roll-participants li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.opposed-roll-participants img,
+.opposed-roll-card-participant img,
+.opposed-roll-participant-heading img {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(241, 164, 60, 0.45);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.opposed-roll-participants small {
+  display: block;
+  color: rgba(155, 143, 194, 0.9);
+  font-size: 0.7rem;
+}
+
+.opposed-roll-participant-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.opposed-roll-side-group {
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid rgba(155, 143, 194, 0.24);
+  border-radius: 12px;
+}
+
+.opposed-roll-section-heading {
+  margin-top: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(155, 143, 194, 0.2);
+  color: rgba(240, 184, 114, 0.72);
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.opposed-roll-add-trait {
+  margin-top: 7px;
+}
+
+.opposed-roll-trait-picker-list {
+  display: grid;
+  gap: 6px;
+  max-height: 330px;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+.opposed-roll-trait-picker-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid rgba(155, 143, 194, 0.22);
+  border-radius: 9px;
+  background: rgba(155, 143, 194, 0.06);
+}
+
+.opposed-roll-trait-picker-row img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.opposed-roll-trait-picker-row small {
+  display: block;
+  color: rgba(240, 184, 114, 0.52);
+}
+
+.opposed-roll-trait-picker-custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.opposed-roll-trait-picker-custom label {
+  display: grid;
+  gap: 4px;
+}
+
+.opposed-roll-side-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(155, 143, 194, 0.2);
+  font-family: "Roboto Condensed", sans-serif;
+  text-transform: uppercase;
+}
+
+.opposed-roll-side-total {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.opposed-roll-side-total-label {
+  color: rgba(240, 184, 114, 0.75);
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.opposed-roll-side-total strong {
+  padding: 3px 9px;
+  border: 1px solid rgba(241, 164, 60, 0.45);
+  border-radius: 12px;
+  background: rgba(241, 164, 60, 0.12);
+  color: #f1a43c;
+}
+
+.opposed-roll-side-total strong {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.opposed-roll-side-calculation {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 4px 2px 0;
+  color: rgba(240, 184, 114, 0.6);
+  font-size: 0.72rem;
+}
+
+.opposed-roll-side-calculation span {
+  color: #f1a43c;
+}
+
+.opposed-roll-side-group--reactive {
+  border-left: 4px solid #9b8fc2;
+}
+
+.opposed-roll-side-group--active {
+  border-left: 4px solid #f1a43c;
+}
+
+.opposed-roll-participant-result {
+  padding: 7px;
+  border: 1px solid rgba(155, 143, 194, 0.22);
+  border-radius: 10px;
+  background: rgba(155, 143, 194, 0.06);
+}
+
+.opposed-roll-participant-heading {
+  display: grid;
+  grid-template-columns: 28px minmax(90px, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.opposed-roll-participant-heading > span > strong,
+.opposed-roll-participant-heading small,
+.opposed-roll-result-label {
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.opposed-roll-participant-heading > span > strong {
+  font-size: 0.9rem;
+}
+
+.opposed-roll-participant-heading > span > small {
+  display: block;
+  color: rgba(155, 143, 194, 0.9);
+}
+
+.opposed-roll-result-label {
+  text-align: right;
+}
+
+.opposed-roll-result-label > small {
+  display: block;
+  color: rgba(240, 184, 114, 0.55);
+  font-size: 0.68rem;
+}
+
+.opposed-roll-result-editor {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.opposed-roll-result-editor label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: rgba(240, 184, 114, 0.6);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.opposed-roll-result-editor label span {
+  max-width: 24px;
+  overflow: hidden;
+  font-size: 0;
+}
+
+.opposed-roll-result-editor label:first-child span::after {
+  content: "S";
+  font-size: 0.68rem;
+}
+
+.opposed-roll-result-editor label:nth-child(2) span::after {
+  content: "C";
+  font-size: 0.68rem;
+}
+
+.opposed-roll-result-editor .rr-input--number {
+  width: 34px;
+  min-width: 34px;
+  padding-inline: 3px;
+}
+
+.opposed-roll-result-update.rr-btn {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.opposed-roll-factor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 7px;
+  padding: 5px 0;
+  border-block: 1px solid rgba(155, 143, 194, 0.18);
+  font-size: 0.78rem;
+}
+
+.opposed-roll-factor-row strong {
+  color: #f1a43c;
+}
+
+.opposed-roll-factor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.opposed-roll-factor {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border: 1px solid rgba(241, 164, 60, 0.3);
+  border-radius: 12px;
+  background: rgba(241, 164, 60, 0.08);
+  font-size: 0.78rem;
+}
+
+.opposed-roll-factor small {
+  color: #f1a43c;
+}
+
+.opposed-roll-factor button {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(240, 184, 114, 0.65);
+  cursor: pointer;
+}
+
+.opposed-roll-factor-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.opposed-roll-factor-field {
+  margin-top: 9px;
+}
+
+.opposed-roll-factor-field > .rr-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.opposed-roll-factor-field > .rr-label i {
+  color: rgba(155, 143, 194, 0.65);
+  cursor: help;
+  font-size: 0.72rem;
+}
+
+.opposed-roll-factor-field .opposed-roll-factor-entry {
+  margin-top: 4px;
+}
+
+.opposed-roll-potency-field {
+  display: grid;
+  gap: 2px;
+}
+
+.opposed-roll-potency-field > .rr-label {
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.opposed-roll-factor-entry .rr-btn {
+  padding-inline: 9px;
+}
+
+.opposed-roll-factor-field select option[value=""] {
+  color: rgba(240, 184, 114, 0.62);
+}
+
+.opposed-roll-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.opposed-roll-card-heading h3 {
+  min-width: 0;
+  margin-right: auto;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.opposed-roll-card-status {
+  padding: 2px 8px;
+  border: 1px solid rgba(240, 184, 114, 0.4);
+  border-radius: 10px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.opposed-roll-card-meta,
+.opposed-roll-description,
+.opposed-roll-waiting {
+  margin: 4px 0;
+  font-size: 0.82rem;
+}
+
+.opposed-roll-difficulty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 6px;
+  border-block: 1px solid rgba(240, 184, 114, 0.35);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.opposed-roll-difficulty strong {
+  color: #f1a43c;
+  font-size: 1.35rem;
+}
+
+.opposed-roll-card-participants {
+  display: grid;
+  gap: 5px;
+}
+
+.opposed-roll-card-participant {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 7px;
+  padding: 5px;
+  border-radius: 8px;
+  background: rgba(155, 143, 194, 0.08);
+}
+
+.opposed-roll-card-participant small,
+.opposed-roll-card-result small {
+  display: block;
+  color: rgba(240, 184, 114, 0.55);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.opposed-roll-card-result {
+  color: #f1a43c;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.opposed-roll-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.rr-btn--danger {
+  border-color: rgba(212, 107, 92, 0.75);
+  background: rgba(212, 107, 92, 0.08);
+  color: #d46b5c;
+
+  &:hover {
+    border-color: #d46b5c;
+    background: rgba(212, 107, 92, 0.2);
+    color: #fff;
+  }
+}
+
+.opposed-roll-delete-button {
+  color: #d46b5c;
+}
+
+.opposed-roll-outcomes {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.opposed-roll-outcomes > div {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 7px;
+  border-left: 3px solid;
+}
+
+.opposed-roll-outcomes .is-success {
+  border-color: #54b86b;
+}
+
+.opposed-roll-outcomes .is-failure {
+  border-color: #d46b5c;
+}
+
+.opposed-roll-resolution-sides {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  text-align: center;
+}
+
+.opposed-roll-resolution-sides > div:not(.opposed-roll-resolution-versus) {
+  display: flex;
+  flex-direction: column;
+  padding: 7px;
+  border: 1px solid rgba(155, 143, 194, 0.28);
+  border-radius: 10px;
+}
+
+.opposed-roll-resolution-sides strong {
+  color: #f1a43c;
+  font-size: 1.5rem;
+}
+
+.opposed-roll-resolution-versus {
+  color: rgba(240, 184, 114, 0.55);
+  font-family: "Antonio", "Roboto Condensed", sans-serif;
+}
+
+.opposed-roll-resolution-winner {
+  margin: 8px 0 2px;
+  text-align: center;
+}
+
+.opposed-roll-resolution-breakdown {
+  margin-top: 9px;
+  border-top: 1px solid rgba(155, 143, 194, 0.25);
+}
+
+.opposed-roll-resolution-breakdown summary {
+  padding: 7px 2px;
+  color: var(--lcars-orange, #f1a43c);
+  cursor: pointer;
+  font-family: "Antonio", "Roboto Condensed", sans-serif;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.opposed-roll-breakdown-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.opposed-roll-breakdown-columns section {
+  display: grid;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid rgba(155, 143, 194, 0.22);
+  border-radius: 8px;
+}
+
+.opposed-roll-breakdown-columns h4 {
+  margin: 0 0 3px;
+  color: #f1a43c;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 0.86rem;
+}
+
+.opposed-roll-breakdown-columns h5 {
+  margin: 4px 0 1px;
+  color: rgba(240, 184, 114, 0.68);
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.opposed-roll-breakdown-columns div:not(.opposed-roll-breakdown-final) {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.opposed-roll-breakdown-final {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(155, 143, 194, 0.2);
+  color: #f1a43c;
+}
+
+@media (max-width: 850px) {
+  .opposed-roll-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .opposed-roll-join-column {
+    border-right: none;
+    border-bottom: 1px solid rgba(155, 143, 194, 0.22);
+  }
+
+  .opposed-roll-results-column {
+    max-height: none;
+  }
 }
 
 /* =============================================================================

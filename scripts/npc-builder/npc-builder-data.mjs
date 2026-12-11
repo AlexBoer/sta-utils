@@ -257,6 +257,7 @@ export const RANDOM_ROLES = [
   "Pilot",
 ];
 const NPC_BUILDER_COMPENDIUMS_SETTING = "npcBuilderCompendiums";
+const DEFAULT_EQUIPMENT_PACK_ID = "sta.items-2e";
 
 function _parsePackIds(value) {
   return String(value ?? "")
@@ -957,9 +958,13 @@ export async function loadEquipmentItems() {
   ]);
   const results = [];
   const seenUuids = new Set();
-  for (const packId of _getConfiguredPackIds(
-    NPC_BUILDER_COMPENDIUMS_SETTING,
-  )) {
+  // The built-in equipment presets reference the system item pack, so it is
+  // always included even when the configured compendiums omit it.
+  const packIds = new Set([
+    DEFAULT_EQUIPMENT_PACK_ID,
+    ..._getConfiguredPackIds(NPC_BUILDER_COMPENDIUMS_SETTING),
+  ]);
+  for (const packId of packIds) {
     const pack = game.packs.get(packId);
     if (!pack) {
       console.warn(

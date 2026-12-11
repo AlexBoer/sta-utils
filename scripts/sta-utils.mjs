@@ -117,6 +117,7 @@ import {
   installRerollOverride,
   dicePoolApi,
 } from "./dice-pool-override/index.mjs";
+import { testMacros } from "./test-macro-builder/index.mjs";
 
 import { installMomentumSpendHook } from "./momentum-spend/index.mjs";
 
@@ -163,6 +164,10 @@ import {
 
 import { openRollRequestDialog } from "./roll-request/index.mjs";
 import {
+  installOpposedRollChatHook,
+  openOpposedRollDialog,
+} from "./opposed-roll/index.mjs";
+import {
   openLauncher,
   installTrackerLauncherButton,
 } from "./launcher/index.mjs";
@@ -193,6 +198,7 @@ import {
   isPersonalThreatEnabled,
   isActionChooserEnabled,
   isRollRequestEnabled,
+  isOpposedRollEnabled,
   isStardateDisplayEnabled,
   isAlertStatusEnabled,
   isQuickInsertItemTypePatchEnabled,
@@ -504,6 +510,7 @@ Hooks.once("init", () => {
     `modules/${MODULE_ID}/templates/dice-pool-monitor-player.hbs`,
     `modules/${MODULE_ID}/templates/action-chooser.hbs`,
     `modules/${MODULE_ID}/templates/dice-pool-selectors.hbs`,
+    `modules/${MODULE_ID}/templates/test-macro-builder.hbs`,
     `modules/${MODULE_ID}/templates/extended-task-tracker.hbs`,
     `modules/${MODULE_ID}/templates/extended-task-dialog.hbs`,
     `modules/${MODULE_ID}/templates/breakthrough-dialog.hbs`,
@@ -519,6 +526,10 @@ Hooks.once("init", () => {
     `modules/${MODULE_ID}/templates/limited-ship-lcars.hbs`,
     `modules/${MODULE_ID}/templates/roll-request-dialog.hbs`,
     `modules/${MODULE_ID}/templates/roll-prompt.hbs`,
+    `modules/${MODULE_ID}/templates/opposed-roll-dialog.hbs`,
+    `modules/${MODULE_ID}/templates/opposed-roll-card.hbs`,
+    `modules/${MODULE_ID}/templates/opposed-roll-resolution-card.hbs`,
+    `modules/${MODULE_ID}/templates/opposed-roll-trait-picker.hbs`,
     `modules/${MODULE_ID}/templates/attack-calculator.hbs`,
     `modules/${MODULE_ID}/templates/supporting-builder.hbs`,
     `modules/${MODULE_ID}/templates/incidental-npc-roll-dialog.hbs`,
@@ -722,6 +733,9 @@ Hooks.once("ready", async () => {
 
   // --- Socket (requires socketlib, available at ready) ---
   initSocket();
+  if (isOpposedRollEnabled()) {
+    installOpposedRollChatHook();
+  }
 
   installSceneTraitsSceneSyncHook();
   installSceneTraitActorCleanupHook();
@@ -798,6 +812,7 @@ Hooks.once("ready", async () => {
     recordShipAdvancement,
     actionChooser,
     dicePool: dicePoolApi,
+    testMacros,
     npcBuilder: openNpcBuilder,
     starshipCreator: openStarshipCreator,
     compendiumBrowser: openCompendiumBrowser,
@@ -822,6 +837,9 @@ Hooks.once("ready", async () => {
     homebrewSpeciesManager: openHomebrewSpeciesManager,
     getAllSpecies,
     rollRequest: isRollRequestEnabled() ? openRollRequestDialog : null,
+    opposedRoll: isOpposedRollEnabled()
+      ? { open: openOpposedRollDialog }
+      : null,
     incidentalNpcRoll: openIncidentalNpcRollDialog,
     trackerReference: openTrackerReferenceDialog,
     trackerMomentumReference: openTrackerMomentumReferenceDialog,

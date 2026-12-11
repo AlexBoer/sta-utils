@@ -103,9 +103,9 @@
 
     <div class="bottom-right-column">
       <nav class="sheet-tabs tabs" role="tablist">
-        <a class="item {{tabs.biography.cssClass}}" data-group="primary" data-action="tab" data-tab="biography" role="tab" aria-selected="{{#if (eq tabs.biography.cssClass 'active')}}true{{else}}false{{/if}}">{{localize 'sta.actor.character.character'}}</a>
+        {{#unless observerHiddenTabs.biography}}<a class="item {{tabs.biography.cssClass}}" data-group="primary" data-action="tab" data-tab="biography" role="tab" aria-selected="{{#if (eq tabs.biography.cssClass 'active')}}true{{else}}false{{/if}}">{{localize 'sta.actor.character.character'}}</a>{{/unless}}
         <a class="item {{tabs.traits.cssClass}}" data-group="primary" data-action="tab" data-tab="traits" role="tab" aria-selected="{{#if (eq tabs.traits.cssClass 'active')}}true{{else}}false{{/if}}">{{localize 'sta.actor.character.traits'}}</a>
-        <a class="item {{tabs.notes.cssClass}}" data-group="primary" data-action="tab" data-tab="notes" role="tab" aria-selected="{{#if (eq tabs.notes.cssClass 'active')}}true{{else}}false{{/if}}">{{localize 'sta.actor.note.title'}}</a>
+        {{#unless observerHiddenTabs.notes}}<a class="item {{tabs.notes.cssClass}}" data-group="primary" data-action="tab" data-tab="notes" role="tab" aria-selected="{{#if (eq tabs.notes.cssClass 'active')}}true{{else}}false{{/if}}">{{localize 'sta.actor.note.title'}}</a>{{/unless}}
       </nav>
 
       <section class="sheet-body">
@@ -113,7 +113,7 @@
         {{!-- ═══════════════════════════════════════════════════════════════
              BIOGRAPHY TAB
              ═══════════════════════════════════════════════════════════════ --}}
-        <div class="tab {{tabs.biography.cssClass}}" name="biography" data-group="primary" data-tab="biography" role="tabpanel">
+        <div class="tab {{tabs.biography.cssClass}}" name="biography" data-group="primary" data-tab="biography" role="tabpanel" {{#if observerHiddenTabs.biography}}hidden{{/if}}>
           <div class="row">
             <div class="column pronouns">
               <div class="title">{{localize 'sta.actor.character.pronouns'}}</div>
@@ -405,7 +405,7 @@
         {{!-- ═══════════════════════════════════════════════════════════════
              NOTES TAB
              ═══════════════════════════════════════════════════════════════ --}}
-        <div class="tab {{tabs.notes.cssClass}}" data-group="primary" name="notes" data-tab="notes" role="tabpanel">
+        <div class="tab {{tabs.notes.cssClass}}" data-group="primary" name="notes" data-tab="notes" role="tabpanel" {{#if observerHiddenTabs.notes}}hidden{{/if}}>
           <div class="section notes">
             <div class="title">{{localize 'sta.actor.note.title'}}</div>
           </div>

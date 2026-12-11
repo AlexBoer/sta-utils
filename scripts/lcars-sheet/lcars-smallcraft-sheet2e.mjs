@@ -18,6 +18,7 @@ import { STASmallCraftSheet2e } from "/systems/sta/module/actors/smallcraft-shee
 
 import { performShipAssistRoll } from "./lcars-assist.mjs";
 import { updateGuardedTrack } from "./guarded-track-update.mjs";
+import { prepareLcarsStarshipTalentGroups } from "./lcars-talent-groups.mjs";
 
 const MODULE_ID = "sta-utils";
 
@@ -48,6 +49,12 @@ export class LcarsSmallCraftSheet2e extends STASmallCraftSheet2e {
 
   get title() {
     return `${this.actor.name} - Small Craft (2e) LCARS`;
+  }
+
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    prepareLcarsStarshipTalentGroups(context);
+    return context;
   }
 
   _onShieldTrackUpdate(event) {

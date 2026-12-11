@@ -22,23 +22,124 @@ export function installRerollOverride() {
       const message = game.messages.get(messageId);
       const rollData = message?.flags?.sta ?? {};
       const splitData = message?.flags?.[MODULE_ID]?.splitNpcAssistReroll;
+      const opposedSubmission =
+        message?.flags?.[MODULE_ID]?.opposedRollSubmission ?? null;
+      const originalSendToChat = this.sendToChat;
 
-      if (!message || rollData.rollType !== "npc" || !splitData) {
-        return wrapped(messageId);
+      if (opposedSubmission) {
+        this.sendToChat = async (rerollData) => {
+          const chatMessage = await originalSendToChat.call(this, rerollData);
+          if (chatMessage) {
+            const successes = _getRerollSuccesses(rerollData);
+            const complications = _parseResultTextCount(
+              rerollData.complicationText,
+            );
+            await chatMessage.setFlag(MODULE_ID, "opposedRollSubmission", {
+              ...opposedSubmission,
+              isReroll: true,
+            });
+            try {
+              const { updateOpposedRollResult } =
+                  await import("../opposed-roll/opposed-roll-state.mjs");
+                const submissions =
+                  opposedSubmission.submissions ??
+                  [
+                    {
+                      participantId: opposedSubmission.participantId,
+                      resultKey: null,
+                    },
+                  ];
+                for (const submission of submissions) {
+                  const crewLeg = _parseTaskDiceLeg(
+                    `${rerollData.retainedRoll ?? ""}${rerollData.rerolledRoll ?? ""}`,
+                  );
+                  const shipLeg = _parseTaskDiceLeg(
+                    `${rerollData.shipretainedRoll ?? ""}${rerollData.shiprerolledRoll ?? ""}`,
+                  );
+                  const resultSuccesses =
+                    submission.resultKey === "crew"
+                      ? Number(rerollData.crewSuccess ?? crewLeg.successes)
+                      : submission.resultKey === "ship"
+                        ? Number(rerollData.shipSuccess ?? shipLeg.successes)
+                        : successes;
+                  const resultComplications =
+                    submission.resultKey === "crew"
+                      ? Number(
+                          rerollData.crewComplication ?? crewLeg.complications,
+                        )
+                      : submission.resultKey === "ship"
+                        ? Number(
+                            rerollData.shipComplication ?? shipLeg.complications,
+                          )
+                        : complications;
+                  await updateOpposedRollResult({
+                    messageId: opposedSubmission.messageId,
+                    participantId: submission.participantId,
+                    userId: game.user.id,
+                    result: {
+                      successes: resultSuccesses,
+                      complications: resultComplications,
+                      rollMessageId: chatMessage.id,
+                      source: "reroll",
+                    },
+                  });
+                }
+            } catch (error) {
+              console.error(
+                `${MODULE_ID} | Reroll: failed to update opposed roll`,
+                error,
+              );
+              ui.notifications?.error?.(error.message);
+            }
+          }
+          return chatMessage;
+        };
       }
 
       try {
-        await _handleSplitNpcReroll.call(this, rollData, splitData);
+        if (!message || rollData.rollType !== "npc" || !splitData) {
+          return await wrapped(messageId);
+        }
+
+        return await _handleSplitNpcReroll.call(this, rollData, splitData);
       } catch (err) {
+        if (!splitData) throw err;
         console.warn(
           `${MODULE_ID} | Reroll Override: split NPC reroll failed, falling back to system handler.`,
           err,
         );
-        return wrapped(messageId);
+        return await wrapped(messageId);
+      } finally {
+        this.sendToChat = originalSendToChat;
       }
     },
     "MIXED",
   );
+}
+
+function _getRerollSuccesses(rerollData) {
+  return _parseResultTextCount(rerollData.successText);
+}
+
+function _parseResultTextCount(text) {
+  const match = String(text ?? "").match(/^\s*(\d+)/);
+  return match ? Number(match[1]) : 0;
+}
+
+function _parseTaskDiceLeg(html) {
+  const max = Array.from(
+    String(html).matchAll(/class="roll die d20 max"/g),
+  ).length;
+  const normal = Array.from(
+    String(html).matchAll(/class="roll die d20"/g),
+  ).length;
+  const complications = Array.from(
+    String(html).matchAll(/class="roll die d20 min"/g),
+  ).length;
+  return {
+    successes: max * 2 + normal,
+    complications,
+  };
 }
 
 async function _handleSplitNpcReroll(rollData, splitData) {
@@ -205,6 +306,14 @@ async function _handleSplitNpcReroll(rollData, splitData) {
     isTaskReroll: false,
     isChallengeReroll: false,
     isNPCReroll: true,
+    successText: resultText.successText,
+    complicationText: resultText.complicationText,
+    crewSuccess: crewSuccesses,
+    shipSuccess: shipSuccesses,
+    crewComplication:
+      crewRetainedResult.complication + crewRerolledResult.complication,
+    shipComplication:
+      shipRetainedResult.complication + shipRerolledResult.complication,
     dice3dRoll: crewTaskRolled.taskRolled,
     dice3dshipRoll: shipTaskRolled.taskRolled,
   };

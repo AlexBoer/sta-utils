@@ -81,9 +81,11 @@ function createSourceField(sourceDocument, sourceFlag, disabled) {
   wrapper.innerHTML = `
     <label>${game.i18n.localize("sta-utils.source.label")}</label>
     <input type="text" name="${sourceFlag}"
-      value="${foundry.utils.escapeHTML(source)}"
-      placeholder="${game.i18n.localize("sta-utils.source.placeholder")}"${disabled ? " disabled" : ""} />
+      value="${foundry.utils.escapeHTML(source)}"${disabled ? " disabled" : ""} />
   `;
+  wrapper.querySelector("input").placeholder = game.i18n.localize(
+    "sta-utils.source.placeholder",
+  );
   return wrapper;
 }
 

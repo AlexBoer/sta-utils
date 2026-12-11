@@ -1,0 +1,43 @@
+<div class="rr-dialog opposed-roll-trait-picker">
+  <div class="rr-section">
+    <label class="rr-label">{{labels.search}}</label>
+    <input class="opposed-roll-input" type="search" data-role="search" value="{{search}}" placeholder="{{labels.searchPlaceholder}}">
+    <div class="opposed-roll-trait-picker-list">
+      {{#each traits}}
+      <div class="opposed-roll-trait-picker-row">
+        <img src="{{img}}" alt="">
+        <span>
+          <strong>{{name}}</strong>
+          <small>{{source}} · {{potency}}</small>
+        </span>
+        <button type="button" class="rr-btn rr-btn--secondary" data-action="choose-trait" data-uuid="{{uuid}}">
+          <i class="fa-solid fa-check"></i> {{../labels.choose}}
+        </button>
+      </div>
+      {{else}}
+      <p class="rr-hint">{{labels.empty}}</p>
+      {{/each}}
+    </div>
+  </div>
+  <div class="rr-section">
+    <div class="rr-section-title">{{labels.customHeading}}</div>
+    <div class="opposed-roll-trait-picker-custom">
+      <label>
+        <span class="rr-label">{{labels.customName}}</span>
+        <input class="opposed-roll-input" type="text" name="customTraitName" placeholder="{{labels.customNamePlaceholder}}">
+      </label>
+      <label>
+        <span class="rr-label">{{labels.potency}}</span>
+        <select class="rr-select" name="customTraitPotency">
+          {{#each potencyOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
+        </select>
+      </label>
+      <button type="button" class="rr-btn rr-btn--primary" data-action="add-custom">
+        <i class="fa-solid fa-plus"></i> {{labels.addCustom}}
+      </button>
+    </div>
+  </div>
+  <div class="rr-buttons">
+    <button type="button" class="rr-btn rr-btn--secondary" data-action="cancel">{{labels.cancel}}</button>
+  </div>
+</div>

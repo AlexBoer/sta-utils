@@ -31,6 +31,7 @@ import {
   installDirectiveInfoButton,
 } from "./section-info-buttons.mjs";
 import { installChooseAttributeButtons } from "../fatigue/trait-fatigue-buttons.mjs";
+import { installSelectSpeciesButtons } from "../npc-builder/select-species.mjs";
 import { installTraitFatigueCheckbox } from "../fatigue/trait-fatigue-checkbox.mjs";
 import { disableItemTooltips } from "../disable-tooltips/index.mjs";
 import { actionChooser } from "../action-chooser/index.mjs";
@@ -277,6 +278,8 @@ function handleLcarsSheetRender(app, root) {
   }
 
   const isNpcOnNpcSheet = app?.id?.startsWith("LcarsNPCSheet2e");
+
+  if (isNpcOnNpcSheet) installSelectSpeciesButtons(root, actor, app);
 
   if (isNpcOnNpcSheet && isPersonalThreatEnabled()) {
     try {
@@ -629,6 +632,8 @@ function handleCharacterSheetRender(app, root) {
   }
 
   const isNpcOnNpcSheet = app?.id?.startsWith("STANPCSheet2e");
+
+  if (isNpcOnNpcSheet) installSelectSpeciesButtons(root, actor, app);
 
   if (isNpcOnNpcSheet && isPersonalThreatEnabled()) {
     try {

@@ -83,6 +83,57 @@ export function initSocket() {
     showRollPrompt(msg);
   });
 
+  if (_isOpposedRollEnabled()) {
+    moduleSocket.register("opposedRollCreate", async (msg) => {
+      if (!game.user.isGM) return;
+      const { createOpposedRollAsGM } =
+        await import("../opposed-roll/opposed-roll-state.mjs");
+      return createOpposedRollAsGM(msg);
+    });
+
+    moduleSocket.register("opposedRollJoin", async (msg) => {
+      if (!game.user.isGM) return;
+      const { joinOpposedRollAsGM } =
+        await import("../opposed-roll/opposed-roll-state.mjs");
+      return joinOpposedRollAsGM(msg);
+    });
+
+    moduleSocket.register("opposedRollSubmit", async (msg) => {
+      if (!game.user.isGM) return;
+      const { submitOpposedRollAsGM } =
+        await import("../opposed-roll/opposed-roll-state.mjs");
+      return submitOpposedRollAsGM(msg);
+    });
+
+    moduleSocket.register("opposedRollResolve", async (msg) => {
+      if (!game.user.isGM) return;
+      const { resolveOpposedRollAsGM } =
+        await import("../opposed-roll/opposed-roll-state.mjs");
+      return resolveOpposedRollAsGM(msg.messageId, false, msg.userId);
+    });
+
+    moduleSocket.register("opposedRollSetFactors", async (msg) => {
+      if (!game.user.isGM) return;
+      const { updateOpposedRollExternalFactorsAsGM } =
+        await import("../opposed-roll/opposed-roll-state.mjs");
+      return updateOpposedRollExternalFactorsAsGM(msg);
+    });
+
+    moduleSocket.register("opposedRollDelete", async (msg) => {
+      if (!game.user.isGM) return;
+      const { deleteOpposedRollAsGM } =
+        await import("../opposed-roll/opposed-roll-state.mjs");
+      return deleteOpposedRollAsGM(msg.messageId, false, msg.userId);
+    });
+
+    moduleSocket.register("opposedRollUpdateResult", async (msg) => {
+      if (!game.user.isGM) return;
+      const { updateOpposedRollResultAsGM } =
+        await import("../opposed-roll/opposed-roll-state.mjs");
+      return updateOpposedRollResultAsGM(msg);
+    });
+  }
+
   // --- RPC: Player -> GM (alert status change) ---
   moduleSocket.register("setAlertStatus", async (msg) => {
     if (!game.user.isGM) return;
@@ -99,4 +150,12 @@ export function initSocket() {
   });
 
   return moduleSocket;
+}
+
+function _isOpposedRollEnabled() {
+  try {
+    return Boolean(game.settings.get(MODULE_ID, "enableOpposedRoll"));
+  } catch (_) {
+    return false;
+  }
 }

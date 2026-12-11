@@ -59,6 +59,7 @@ const NPC_BUILDER_VALUE_PACKS_SETTING = "npcBuilderValuePacks";
 const COMPENDIUM_BROWSER_EXCLUSIONS_SETTING = "compendiumBrowserExclusions";
 const ENABLE_PERSONAL_THREAT_SETTING = "enablePersonalThreat";
 const ENABLE_ROLL_REQUEST_SETTING = "enableRollRequest";
+const ENABLE_OPPOSED_ROLL_SETTING = "enableOpposedRoll";
 const LCARS_OPAQUE_BACKGROUNDS_SETTING = "lcarsOpaqueBackgrounds";
 const PIERCING_MODE_SETTING = "piercingMode";
 const PIERCING_FIRST_HIT_SETTING = "piercingFirstHit";
@@ -697,6 +698,17 @@ export function registerSettings() {
     type: Boolean,
     default: false,
     group: GROUP_WORLD,
+  });
+
+  game.settings.register(MODULE_ID, ENABLE_OPPOSED_ROLL_SETTING, {
+    name: t("sta-utils.settings.enableOpposedRoll.name"),
+    hint: t("sta-utils.settings.enableOpposedRoll.hint"),
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    group: GROUP_WORLD,
+    requiresReload: true,
   });
 
   // ----- Attack Calculator -----
@@ -1365,6 +1377,17 @@ export function isRollRequestEnabled() {
 }
 
 /** @returns {boolean} */
+export function isOpposedRollEnabled() {
+  try {
+    return Boolean(
+      game.settings.get(MODULE_ID, ENABLE_OPPOSED_ROLL_SETTING),
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
+/** @returns {boolean} */
 export function isCreationWizardButtonEnabled() {
   try {
     return Boolean(
@@ -1650,6 +1673,7 @@ function _installCollapsibleSections(tab) {
         ENABLE_ACTION_CHOOSER_SETTING,
         ACTION_CHOOSER_AS_TAB_SETTING,
         ENABLE_ROLL_REQUEST_SETTING,
+        ENABLE_OPPOSED_ROLL_SETTING,
         SHOW_ADVANCED_CALCULATOR_SETTING,
         ENABLE_PERSONAL_THREAT_SETTING,
         ENABLE_FATIGUE_SETTING,

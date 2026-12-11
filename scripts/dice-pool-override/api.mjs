@@ -80,6 +80,7 @@
 
 import { MODULE_ID } from "../core/constants.mjs";
 import { ATTRIBUTE_KEYS, ATTRIBUTE_LABELS } from "../core/gameConstants.mjs";
+import { getGroupShipActorId } from "../core/settings.mjs";
 import {
   registerTaskDataMiddleware,
   getRegisteredMiddleware,
@@ -204,6 +205,7 @@ function _ensureOverrideInstalled() {
  *   dropdown.  Pass `true` to pre-check the plain determination checkbox
  *   (used when sta-officers-log is not active).
  * @param {boolean} [opts.reservePower=false]   - Pre-check the Reserve Power checkbox.
+ * @param {string} [opts.title] - Override the dice pool dialog window title.
  * @param {object}  [opts.shipAssist]     - Pre-fill ship-assist section.
  * @param {string}  [opts.shipAssist.starshipId]   - Actor ID of the starship.
  * @param {string}  [opts.shipAssist.system]       - System key.
@@ -267,6 +269,7 @@ export async function showDialog(opts = {}) {
     determination = false,
     reservePower = false,
     shipAssist,
+    title = null,
   } = opts;
 
   // Attribute / discipline: use explicit value, or fall back to what's
@@ -312,14 +315,17 @@ export async function showDialog(opts = {}) {
   }));
 
   // --- Starship list ---
+  const groupShipId = getGroupShipActorId();
   const visibleStarships = game.actors
     .filter(
       (a) =>
         (a.type === "starship" || a.type === "smallcraft") &&
-        a.testUserPermission(
+        (a.testUserPermission(
           game.user,
           CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER,
-        ),
+        ) ||
+          a.id === groupShipId ||
+          a.id === shipAssist?.starshipId),
     )
     .sort((a, b) => (b.system?.scale || 0) - (a.system?.scale || 0));
 
@@ -373,6 +379,7 @@ export async function showDialog(opts = {}) {
     injectReservePower: false, // dice-pool-selectors.hbs already has it
     preSelectDeterminationValue:
       typeof determination === "string" ? determination : null,
+    title: String(title ?? "").trim() || null,
   });
 
   if (!dialogResult) return null;

@@ -108,6 +108,15 @@ const LAUNCHER_SECTIONS = [
         call: () => openPerformTaskDialog(),
       },
       {
+        id: "test-macro-builder",
+        labelKey: "sta-utils.launcher.testMacroBuilder",
+        icon: "fa-solid fa-code",
+        img: `${ASSET_BASE}/actionchooser.svg`,
+        gmOnly: true,
+        available: () => !!game.staUtils?.testMacros?.open,
+        call: () => game.staUtils.testMacros.open(),
+      },
+      {
         id: "shipRoster",
         labelKey: "sta-utils.launcher.shipRoster",
         icon: "fa-solid fa-ship",
@@ -229,6 +238,14 @@ const LAUNCHER_SECTIONS = [
         // rollRequest is null in game.staUtils when the feature is disabled in settings
         available: () => !!game.staUtils?.rollRequest,
         call: () => game.staUtils.rollRequest(),
+      },
+      {
+        id: "opposedRoll",
+        labelKey: "sta-utils.launcher.opposedRoll",
+        icon: "fa-swords",
+        gmOnly: false,
+        available: () => !!game.staUtils?.opposedRoll,
+        call: () => game.staUtils.opposedRoll.open(),
       },
       {
         id: "incidental-npc-roll",

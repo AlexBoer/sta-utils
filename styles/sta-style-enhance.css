@@ -47,15 +47,16 @@ body.system-sta {
     .name-field { flex-basis: 100%; }
     .note2e { flex: 1; }
 
+    .character-sheet .row,
+    .starship-sheet.sta-lcars .section:is(.talents, .belongings) .header.row {
+        display: flex;
+        align-items: center;
+        padding-right: 0.3rem;
+        min-height: 25px;
+    }
+
     .character-sheet {
         .big-row { display: flex; }
-
-        .row {
-            display: flex;
-            align-items: center;
-            padding-right: 0.3rem;
-            min-height: 25px;
-        }
 
         .application.sheet { max-width: 90%; }
 

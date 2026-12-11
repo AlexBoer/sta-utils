@@ -13,6 +13,7 @@ import { STANPCSheet2e } from "/systems/sta/module/actors/npc-sheet2e.mjs";
 
 import { performAssistRoll } from "./lcars-assist.mjs";
 import { getDivisionContext } from "./division-control.mjs";
+import { prepareObserverTabs } from "./observer-tabs.mjs";
 import {
   prepareLcarsTalentGroups,
   sortTalentWithinGroup,
@@ -55,6 +56,7 @@ export class LcarsNPCSheet2e extends STANPCSheet2e {
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    prepareObserverTabs(this, context);
     prepareLcarsTalentGroups(context);
     Object.assign(context, getDivisionContext(this.actor));
     return context;

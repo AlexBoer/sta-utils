@@ -1,0 +1,61 @@
+<div class="sta-utils-chat-card sta-utils-chat-card--orange opposed-roll-resolution-card">
+  <div class="opposed-roll-card-heading">
+    <h3><i class="fa-solid fa-swords"></i> {{title}}</h3>
+    <span class="opposed-roll-card-status">{{labels.resolved}}</span>
+  </div>
+  <div class="opposed-roll-resolution-sides">
+    <div>
+      <span>{{reactiveName}}</span>
+      <strong>{{reactive.successes}}</strong>
+      <small>{{reactive.rolledSuccesses}} − {{reactive.factorPotency}}</small>
+    </div>
+    <div class="opposed-roll-resolution-versus">VS</div>
+    <div>
+      <span>{{activeName}}</span>
+      <strong>{{active.successes}}</strong>
+      <small>{{active.rolledSuccesses}} − {{active.factorPotency}}</small>
+    </div>
+  </div>
+  <p class="opposed-roll-resolution-winner">
+    <strong>{{winnerLabel}}</strong>
+  </p>
+  <details class="opposed-roll-resolution-breakdown">
+    <summary>{{labels.breakdown}}</summary>
+    <div class="opposed-roll-breakdown-columns">
+      <section>
+        <h4>{{reactiveName}}</h4>
+        <h5>{{labels.participants}}</h5>
+        {{#each reactiveBreakdown.participants}}
+          <div><span>{{name}}</span><strong>{{successes}}</strong></div>
+        {{/each}}
+        <h5>{{labels.negativeTraits}}</h5>
+        {{#each reactiveBreakdown.factors}}
+          <div><span>{{label}}</span><strong>−{{potency}}</strong></div>
+        {{else}}
+          <div><span>{{../labels.none}}</span><strong>0</strong></div>
+        {{/each}}
+        <div class="opposed-roll-breakdown-final">
+          <span>{{labels.finalTotal}}</span>
+          <strong>{{reactiveBreakdown.rolledSuccesses}} − {{reactiveBreakdown.factorPotency}} = {{reactiveBreakdown.finalSuccesses}}</strong>
+        </div>
+      </section>
+      <section>
+        <h4>{{activeName}}</h4>
+        <h5>{{labels.participants}}</h5>
+        {{#each activeBreakdown.participants}}
+          <div><span>{{name}}</span><strong>{{successes}}</strong></div>
+        {{/each}}
+        <h5>{{labels.negativeTraits}}</h5>
+        {{#each activeBreakdown.factors}}
+          <div><span>{{label}}</span><strong>−{{potency}}</strong></div>
+        {{else}}
+          <div><span>{{../labels.none}}</span><strong>0</strong></div>
+        {{/each}}
+        <div class="opposed-roll-breakdown-final">
+          <span>{{labels.finalTotal}}</span>
+          <strong>{{activeBreakdown.rolledSuccesses}} − {{activeBreakdown.factorPotency}} = {{activeBreakdown.finalSuccesses}}</strong>
+        </div>
+      </section>
+    </div>
+  </details>
+</div>

@@ -238,10 +238,52 @@ const TYPE_CONFIG = {
         "flags.sta-utils.secondReq",
         "flags.sta-utils.npcRequirement",
       ],
-      // Type and requirements are rendered specially (subtext + merged
-      // requirement/description column) instead of generic columns/filters.
+      // Requirements are rendered in a merged requirement/description column.
       columns: [],
-      filters: [],
+      filters: [
+        {
+          key: "system.talenttype.typeenum",
+          label: "sta-utils.compendiumBrowser.filters.talentType",
+          type: "select",
+          exact: true,
+          defaultValue: "general",
+          emptyAsDefault: true,
+          choices: [
+            { value: "general", label: "sta.item.talent.type.general" },
+            {
+              value: "character",
+              label: "sta-utils.compendiumBrowser.filters.talentTypeCharacter",
+            },
+            {
+              value: "starship",
+              label: "sta-utils.compendiumBrowser.filters.talentTypeStarship",
+            },
+            { value: "npc", label: "sta.item.talent.type.npc" },
+            { value: "role", label: "sta-utils.talentUses.roleType" },
+            { value: "award", label: "sta-utils.talentUses.awardType" },
+            {
+              value: "speciesability",
+              label: "sta-utils.talentUses.speciesAbilityType",
+            },
+            {
+              value: "starshipspecialrule",
+              label: "sta-utils.compendiumBrowser.filters.starshipSpecialRule",
+            },
+            {
+              value: "starshipservicerecord",
+              label: "sta-utils.compendiumBrowser.filters.starshipServiceRecord",
+            },
+            { value: "discipline", label: "sta.item.talent.type.discipline" },
+            { value: "attribute", label: "sta.item.talent.type.attribute" },
+            {
+              value: "systems",
+              label: "sta.actor.starship.system.title",
+            },
+            { value: "species", label: "sta.actor.character.species" },
+            { value: "house", label: "sta.item.talent.houselegacy" },
+          ],
+        },
+      ],
     },
     characterweapon: {
       fields: ["system.damage", "system.range", "system.qualities"],

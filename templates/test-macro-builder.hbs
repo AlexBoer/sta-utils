@@ -1,0 +1,121 @@
+<div class="dialogue">
+  <div class="row">
+    <label class="tracktitle" for="macroName">{{localize "sta-utils.testMacroBuilder.name"}}</label>
+    <input type="text" id="macroName" name="macroName" value="{{localize "sta-utils.testMacroBuilder.defaultName"}}" required>
+  </div>
+  <div class="row">
+    <label class="tracktitle" for="dialogTitle">{{localize "sta-utils.testMacroBuilder.dialogTitle"}}</label>
+    <input type="text" id="dialogTitle" name="dialogTitle" placeholder="{{localize "sta-utils.testMacroBuilder.dialogTitlePlaceholder"}}">
+  </div>
+
+  <div class="row">
+    <label class="tracktitle" for="actorSource">{{localize "sta-utils.testMacroBuilder.actor"}}</label>
+    <select id="actorSource" name="actorSource" class="form-select">
+      <option value="assigned">{{localize "sta-utils.testMacroBuilder.assignedActor"}} ({{assignedCharacterName}})</option>
+      <option value="specific">{{localize "sta-utils.testMacroBuilder.specificActor"}}</option>
+      <option value="selected">{{localize "sta-utils.testMacroBuilder.selectedActor"}}</option>
+    </select>
+  </div>
+  <div class="row hidden" data-field="specificActor">
+    <label class="tracktitle" for="actorId">{{localize "sta-utils.testMacroBuilder.character"}}</label>
+    <select id="actorId" name="actorId" class="form-select">
+      {{#each characters}}
+        <option value="{{this.id}}">{{this.name}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="row">
+    <label class="tracktitle" for="edition">{{localize "sta-utils.testMacroBuilder.edition"}}</label>
+    <select id="edition" name="edition" class="form-select">
+      <option value="2e">2e</option>
+      <option value="1e">1e</option>
+    </select>
+  </div>
+  <div class="row">
+    <label class="tracktitle" for="attribute">{{localize "sta.actor.character.attribute.title"}}</label>
+    <select id="attribute" name="attribute" class="form-select">
+      {{#each attributes}}
+        <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="row">
+    <label class="tracktitle" for="discipline">{{localize "sta.actor.character.discipline.title"}}</label>
+    <select id="discipline" name="discipline" class="form-select">
+      {{#each disciplines}}
+        <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="row">
+    <label class="tracktitle" for="dicePool">{{localize "sta.apps.pool"}}</label>
+    <input type="number" id="dicePool" name="dicePool" value="2" min="1" max="5">
+  </div>
+  <div class="row">
+    <label class="tracktitle" for="complicationRange">{{localize "sta.apps.complicationrange"}}</label>
+    <input type="number" id="complicationRange" name="complicationRange" min="1" max="20" placeholder="{{localize "sta-utils.testMacroBuilder.sceneDefault"}}">
+  </div>
+  <div class="row">
+    <label class="tracktitle" for="usingFocus">{{localize "sta.apps.focus"}}</label>
+    <input type="checkbox" id="usingFocus" name="usingFocus">
+  </div>
+  <div class="row">
+    <label class="tracktitle" for="usingDedicatedFocus">{{localize "sta.apps.dedicatedfocus"}}</label>
+    <input type="checkbox" id="usingDedicatedFocus" name="usingDedicatedFocus">
+  </div>
+  <div class="row">
+    <label class="tracktitle" for="usingDetermination">{{localize "sta.apps.determination"}}</label>
+    <input type="checkbox" id="usingDetermination" name="usingDetermination">
+  </div>
+
+  <div class="row">
+    <label class="tracktitle" for="shipAssist">{{localize "sta.roll.shipassisting"}}</label>
+    <input type="checkbox" id="shipAssist" name="shipAssist">
+  </div>
+  <div data-field="shipOptions" class="hidden">
+    <div class="row">
+      <label class="tracktitle" for="shipSource">{{localize "sta-utils.testMacroBuilder.ship"}}</label>
+      <select id="shipSource" name="shipSource" class="form-select">
+        <option value="group">{{localize "sta-utils.testMacroBuilder.groupShip"}} ({{groupShipName}})</option>
+        <option value="specific">{{localize "sta-utils.testMacroBuilder.specificShip"}}</option>
+      </select>
+    </div>
+    <div class="row hidden" data-field="specificShip">
+      <label class="tracktitle" for="shipId">{{localize "sta-utils.testMacroBuilder.shipActor"}}</label>
+      <select id="shipId" name="shipId" class="form-select">
+        {{#each starships}}
+          <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="row">
+      <label class="tracktitle" for="system">{{localize "sta.actor.starship.system.title"}}</label>
+      <select id="system" name="system" class="form-select">
+        {{#each systems}}
+          <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="row">
+      <label class="tracktitle" for="department">{{localize "sta.actor.starship.department.title"}}</label>
+      <select id="department" name="department" class="form-select">
+        {{#each departments}}
+          <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="row">
+      <label class="tracktitle" for="usingReservePower">{{localize "sta-utils.dicePool.useReservePower"}}</label>
+      <input type="checkbox" id="usingReservePower" name="usingReservePower">
+    </div>
+  </div>
+
+  <div class="row">
+    <label class="tracktitle" for="execution">{{localize "sta-utils.testMacroBuilder.behavior"}}</label>
+    <select id="execution" name="execution" class="form-select">
+      <option value="dialog">{{localize "sta-utils.testMacroBuilder.openDialog"}}</option>
+      <option value="immediate">{{localize "sta-utils.testMacroBuilder.rollImmediately"}}</option>
+    </select>
+  </div>
+</div>

@@ -381,14 +381,21 @@ function _replaceDeterminationWithValueDropdown(dialogEl, actor) {
   }
 
   const label = game.i18n.localize("sta-utils.dicePool.useValue");
+  const tooltip = game.i18n.localize("sta-utils.dicePool.useValueTooltip");
+  const placeholder = game.i18n.localize(
+    disabled
+      ? "sta-utils.dicePool.noDetermination"
+      : "sta-utils.dicePool.chooseValue",
+  );
   const newRow = document.createElement("div");
   newRow.className = "row";
   newRow.innerHTML = `
-    <div class="tracktitle">${label}</div>
+    <label class="tracktitle" for="determinationValueId"
+           data-tooltip="${tooltip}">${label}</label>
     <select name="determinationValueId" id="determinationValueId"
             class="sta-utils-determination-value-select"
             ${disabled ? "disabled" : ""}>
-      <option value=""></option>
+      <option value="" selected>${placeholder}</option>
       ${options}
       ${directivesHtml}
     </select>`;

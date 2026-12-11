@@ -1,0 +1,213 @@
+<div class="rr-dialog opposed-roll-dialog">
+  <div class="opposed-roll-columns">
+    <div class="opposed-roll-join-column">
+      <div class="opposed-roll-tabs" role="tablist">
+        <button type="button" class="rr-btn {{#if modeNew}}rr-btn--primary{{else}}rr-btn--secondary{{/if}}" data-opposed-mode="new">
+          {{labels.newRoll}}
+        </button>
+        <button type="button" class="rr-btn {{#if modeJoin}}rr-btn--primary{{else}}rr-btn--secondary{{/if}}" data-opposed-mode="join">
+          {{labels.joinRoll}}
+        </button>
+      </div>
+
+      {{#if modeNew}}
+      <div class="rr-section">
+        <div class="rr-field-row">
+          <input class="opposed-roll-input" type="text" name="title" value="{{title}}" placeholder="{{labels.titlePlaceholder}}">
+        </div>
+      </div>
+      {{else}}
+      <div class="rr-section">
+        {{#if noChallenges}}
+          <p class="rr-hint">{{labels.noOpenRolls}}</p>
+        {{else if showChallengePicker}}
+          <div class="rr-field-row">
+            <label class="rr-label">{{labels.selectChallenge}}</label>
+            <select class="rr-select" name="messageId">
+              {{#each challenges}}
+              <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        {{/if}}
+      </div>
+      {{/if}}
+
+      {{#if showRollForm}}
+      <div class="rr-section opposed-roll-mode-section">
+        <div class="rr-section-title">
+          <i class="fa-solid fa-user"></i> {{labels.rollWithCharacter}}
+        </div>
+        <div class="rr-field-row">
+          <label class="rr-label">{{labels.character}}</label>
+          <select class="rr-select" name="actorId">
+            {{#each actors}}
+            <option value="{{id}}" {{#if (eq id ../selectedActorId)}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+          </select>
+        </div>
+        {{#if modeJoin}}
+        <div class="rr-field-row">
+          <label class="rr-label">{{labels.role}}</label>
+          <div class="rr-pill-group opposed-roll-role-pills">
+            <label class="rr-pill {{#if roleReactive}}active{{/if}}">
+              <input type="radio" name="role" value="reactive" {{#if roleReactive}}checked{{/if}}>
+              {{labels.reactive}}
+            </label>
+            <label class="rr-pill {{#if roleActive}}active{{/if}}">
+              <input type="radio" name="role" value="active" {{#if roleActive}}checked{{/if}}>
+              {{labels.active}}
+            </label>
+          </div>
+          <p class="rr-hint">{{labels.roleHint}}</p>
+        </div>
+        {{/if}}
+        <div class="rr-buttons opposed-roll-section-buttons">
+          {{#if modeNew}}
+            <button type="button" class="rr-btn rr-btn--primary" data-action="create-and-roll" {{#unless canCreateRoll}}disabled{{/unless}} {{#if busy}}disabled{{/if}}>
+              <i class="fa-solid fa-dice-d20"></i>{{labels.createAndRoll}}
+            </button>
+          {{else}}
+            {{#unless selectedChallenge.statusResolved}}
+            <button type="button" class="rr-btn rr-btn--primary" data-action="join-and-roll" {{#if noChallenges}}disabled{{/if}} {{#unless canRollSelected}}disabled{{/unless}} {{#if busy}}disabled{{/if}}>
+              <i class="fa-solid fa-dice-d20"></i>{{labels.joinAndRoll}}
+            </button>
+            {{/unless}}
+          {{/if}}
+        </div>
+      </div>
+      <details class="rr-section opposed-roll-manual-section">
+        <summary class="rr-section-title">
+          <i class="fa-solid fa-keyboard"></i> {{labels.manualResultSection}}
+        </summary>
+        <p class="rr-hint">{{labels.manualResultHint}}</p>
+        <div class="rr-field-row rr-field-row--paired">
+          <div class="rr-paired-field">
+            <label class="rr-label" for="opposed-manual-successes">{{labels.manualSuccesses}}</label>
+            <input id="opposed-manual-successes" class="rr-input rr-input--number" type="number" name="manualSuccesses" value="{{manualSuccesses}}" min="0" step="1">
+          </div>
+          <div class="rr-paired-field">
+            <label class="rr-label" for="opposed-manual-complications">{{labels.manualComplications}}</label>
+            <input id="opposed-manual-complications" class="rr-input rr-input--number" type="number" name="manualComplications" value="{{manualComplications}}" min="0" step="1">
+          </div>
+        </div>
+        <div class="rr-buttons opposed-roll-section-buttons">
+          <button type="button" class="rr-btn rr-btn--secondary" data-action="manual-submit" {{#if busy}}disabled{{/if}} {{#if modeJoin}}{{#if noChallenges}}disabled{{/if}}{{/if}}>
+            <i class="fa-solid fa-keyboard"></i>{{labels.submitManual}}
+          </button>
+        </div>
+      </details>
+      {{/if}}
+
+      <div class="rr-buttons">
+        <button type="button" class="rr-btn rr-btn--secondary" data-action="cancel">{{labels.cancel}}</button>
+      </div>
+    </div>
+
+    <div class="opposed-roll-results-column">
+      {{#if selectedChallenge}}
+      <div class="opposed-roll-summary">
+        <div class="opposed-roll-results-title">
+          <strong>{{selectedChallenge.title}}</strong>
+        </div>
+        {{#if selectedChallenge.canResolve}}
+        <div class="opposed-roll-result-actions">
+          <button type="button" class="rr-btn rr-btn--primary" data-action="resolve" {{#if busy}}disabled{{/if}}>
+            <i class="fa-solid fa-flag-checkered"></i> {{labels.resolve}}
+          </button>
+          {{#if selectedChallenge.canDelete}}
+          <button type="button" class="rr-btn rr-btn--danger" data-action="delete" {{#if busy}}disabled{{/if}}>
+            <i class="fa-solid fa-trash"></i> {{labels.deleteRoll}}
+          </button>
+          {{/if}}
+        </div>
+        {{else if selectedChallenge.canDelete}}
+        <div class="opposed-roll-result-actions">
+          <button type="button" class="rr-btn rr-btn--danger" data-action="delete" {{#if busy}}disabled{{/if}}>
+            <i class="fa-solid fa-trash"></i> {{labels.deleteRoll}}
+          </button>
+        </div>
+        {{/if}}
+        {{#if selectedChallenge.hasDifficulty}}
+        <div class="opposed-roll-difficulty">
+          <span>{{labels.difficulty}}</span>
+          <strong>{{selectedChallenge.difficulty}}</strong>
+        </div>
+        {{/if}}
+        {{#each selectedChallenge.sideGroups}}
+        <section class="opposed-roll-side-group opposed-roll-side-group--{{role}}">
+          <div class="opposed-roll-side-heading">
+            <strong>{{label}}</strong>
+            <div class="opposed-roll-side-total">
+              <span class="opposed-roll-side-total-label">{{labels.sideSuccesses}}:</span>
+              <strong>{{total.successes}}</strong>
+            </div>
+          </div>
+          <div class="opposed-roll-side-calculation">
+            {{labels.rolledTotal}} {{total.rolledSuccesses}}
+            <span>−</span>
+            {{labels.traitPotency}} {{total.factorPotency}}
+          </div>
+          <div class="opposed-roll-section-heading">{{labels.traits}}</div>
+          <div class="opposed-roll-factor-list">
+            {{#each factors}}
+            <span class="opposed-roll-factor">
+              {{label}} <small>−{{potency}}</small>
+              {{#if ../canEditFactors}}
+              <button type="button" data-action="remove-participant-factor" data-side-role="{{../role}}" data-index="{{index}}">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+              {{/if}}
+            </span>
+            {{/each}}
+          </div>
+          {{#if canEditFactors}}
+          <button type="button" class="rr-btn rr-btn--secondary opposed-roll-add-trait" data-action="add-participant-trait" data-side-role="{{role}}">
+            <i class="fa-solid fa-plus"></i> {{labels.addTrait}}
+          </button>
+          {{/if}}
+          <div class="opposed-roll-section-heading">{{labels.rollParticipants}}</div>
+          <div class="opposed-roll-participant-results">
+            {{#each participants}}
+            <div class="opposed-roll-participant-result">
+              <div class="opposed-roll-participant-heading">
+                <img src="{{actorImg}}" alt="">
+                <span>
+                  <strong>{{actorName}}</strong>
+                  <small>{{roleLabel}}</small>
+                </span>
+                {{#if canEditResult}}
+                <div class="opposed-roll-result-editor">
+                  <label title="{{labels.editSuccesses}}">
+                    <span>{{labels.editSuccesses}}</span>
+                    <input class="rr-input rr-input--number" type="number" data-participant-success data-participant-id="{{id}}" value="{{successDraft}}" min="0" step="1" aria-label="{{labels.editSuccesses}}">
+                  </label>
+                  <label title="{{labels.editComplications}}">
+                    <span>{{labels.editComplications}}</span>
+                    <input class="rr-input rr-input--number" type="number" data-participant-complications data-participant-id="{{id}}" value="{{complicationDraft}}" min="0" step="1" aria-label="{{labels.editComplications}}">
+                  </label>
+                  <button type="button" class="rr-btn rr-btn--secondary opposed-roll-result-update" data-action="update-result" data-participant-id="{{id}}" title="{{labels.updateResult}}" aria-label="{{labels.updateResult}}">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                </div>
+                {{else}}
+                <span class="opposed-roll-result-label">
+                  <strong>{{resultLabel}}</strong>
+                </span>
+                {{/if}}
+              </div>
+            </div>
+            {{/each}}
+          </div>
+        </section>
+        {{/each}}
+      </div>
+      {{else}}
+      <div class="opposed-roll-empty-results">
+        <i class="fa-solid fa-dice-d20"></i>
+        <span>{{labels.noResults}}</span>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+</div>

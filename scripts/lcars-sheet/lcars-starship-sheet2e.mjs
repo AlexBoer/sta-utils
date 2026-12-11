@@ -17,6 +17,7 @@ import { STAStarshipSheet2e } from "/systems/sta/module/actors/starship-sheet2e.
 
 import { performShipAssistRoll } from "./lcars-assist.mjs";
 import { updateGuardedTrack } from "./guarded-track-update.mjs";
+import { prepareLcarsStarshipTalentGroups } from "./lcars-talent-groups.mjs";
 
 const MODULE_ID = "sta-utils";
 
@@ -47,6 +48,12 @@ export class LcarsStarshipSheet2e extends STAStarshipSheet2e {
 
   get title() {
     return `${this.actor.name} - Starship (2e) LCARS`;
+  }
+
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    prepareLcarsStarshipTalentGroups(context);
+    return context;
   }
 
   _onShieldTrackUpdate(event) {

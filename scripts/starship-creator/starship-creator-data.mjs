@@ -238,15 +238,14 @@ function cleanItem(item) {
   return copy;
 }
 
-function buildCrewQualityTalent(qualityKey) {
+function buildCrewQualityTrait(qualityKey) {
   const quality = CREW_QUALITIES.find((q) => q.key === qualityKey);
   if (!quality) return null;
   return {
     name: game.i18n.format("sta-utils.npcShip.crewTalentName", {
       quality: game.i18n.localize(`sta-utils.npcShip.quality.${quality.key}`),
     }),
-    type: "talent",
-    img: SERVICE_RECORD_TALENT_IMG,
+    type: "trait",
     system: {
       description: game.i18n.format("sta-utils.npcShip.crewTalentDescription", {
         attribute: quality.attribute,
@@ -325,7 +324,7 @@ export async function applyNpcShip(actor, { profileUuid, talentId, year, crewQua
   })
     .map(cleanItem)
     .filter((item) => !existing.has(itemKey(item)));
-  newItems.push(buildCrewQualityTalent(quality.key));
+  newItems.push(buildCrewQualityTrait(quality.key));
   await actor.createEmbeddedDocuments("Item", newItems);
   return { refits, bonuses };
 }
@@ -426,10 +425,10 @@ export async function createStarshipActor(state) {
       system: { description: entry.description },
     });
   }
-  const crewTalent = state.crewQuality
-    ? buildCrewQualityTalent(state.crewQuality)
+  const crewTrait = state.crewQuality
+    ? buildCrewQualityTrait(state.crewQuality)
     : null;
-  if (crewTalent) merged.push(crewTalent);
+  if (crewTrait) merged.push(crewTrait);
   data.items = merged;
 
   return Actor.create(data);
