@@ -472,7 +472,7 @@
       },
       "enableShakenHouseRule": {
         "name": "Enable Manual Shaken House Rule",
-        "hint": "Disable automatic 50% Shaken and 25% breach alerts. Owners and the GM can use a ship sheet button to roll after the ship takes 5 or more damage in a turn. Requires a world reload when changed."
+        "hint": "Disable automatic 50% Shaken and 25% breach alerts. Owners and the GM can use ship sheet buttons to post a Shaken card or roll a Structure check. Requires a world reload when changed."
       },
       "showAdvancedCalculator": {
         "name": "Show Advanced Calculator Button",
@@ -812,6 +812,7 @@
     },
     "dicePool": {
       "useReservePower": "Use Reserve Power",
+      "reservePowerForAction": "Spend Reserve Power on action (no critical)",
       "useValue": "Use Value",
       "useValueTooltip": "Spends 1 determination to guarantee 1 critical success.",
       "chooseValue": "choose a value...",
@@ -1894,10 +1895,12 @@
     "shaken": {
       "title": "SHAKEN!",
       "flavour": "The ship's shields have dropped to half! Choose a minor damage effect:",
-      "flavourHouseRule": "Choose an Shaken effect:",
+      "flavourHouseRule": "Choose a Shaken effect:",
       "checkButton": "Shaken",
-      "checkTooltip": "Ship may be shaken when it takes 5 or more damage in a single turn",
-      "checkFailed": "Unable to make the Shaken check. See the console for details.",
+      "postTooltip": "Post a Shaken message",
+      "checkFailed": "Unable to post the Shaken message. See the console for details.",
+      "structureTooltip": "1d20 vs Structure to Avoid Shaken",
+      "structureCheckFailed": "Unable to make the Shaken check. See the console for details.",
       "structureCheck": "Rolled {roll} against Structure {structure}.",
       "structureHoldsTitle": "STRUCTURE HOLDS",
       "structureHolds": "Ship structure holds. Ship not shaken. (Rolled {roll} against Structure {structure}.)",
@@ -2502,6 +2505,9 @@
         "deleteTraitConfirm": "Delete trait \"{name}\"?",
         "deleteTraitNoPermission": "You do not have permission to delete this trait.",
         "deleteTraitFailed": "Could not delete trait.",
+        "reorderHint": "Drag to reorder, or use Alt+Up or Alt+Down.",
+        "moveHint": "Drag to reorder, or drop on the other tab to move. Use Alt+Up/Down to reorder or Alt+Shift+Left/Right to move.",
+        "reorderFailed": "Could not move or reorder traits.",
         "noSceneTraits": "No scene traits yet.",
         "noWorldTraits": "No campaign traits yet."
       },

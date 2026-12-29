@@ -125,12 +125,14 @@ function _injectUsesFields(root, item) {
     col.style.minWidth = "0";
   }
 
-  toggle.addEventListener("change", () => {
+  toggle.addEventListener("change", (event) => {
+    event.stopPropagation();
     if (toggle.checked) {
       inputs.style.display = "";
     } else {
       inputs.style.display = "none";
       maxInput.value = "0";
+      maxInput.dispatchEvent(new Event("change", { bubbles: true }));
     }
   });
 

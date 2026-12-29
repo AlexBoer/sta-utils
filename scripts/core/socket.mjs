@@ -68,6 +68,28 @@ export function initSocket() {
     handleMomentumSpendClose(msg);
   });
 
+  // --- RPC: Any user -> GM (idempotent talent Momentum claim) ---
+  moduleSocket.register("faithOfTheHeartClaim", async (msg) => {
+    if (!game.user.isGM) return null;
+    const { claimFaithOfTheHeartMomentum } =
+      await import("../talent-automations/faith-of-the-heart.mjs");
+    return claimFaithOfTheHeartMomentum(msg.messageId, msg.userId);
+  });
+
+  moduleSocket.register("veteranDeterminationClaim", async (msg) => {
+    if (!game.user.isGM) return null;
+    const { claimVeteranDetermination } =
+      await import("../talent-automations/veteran.mjs");
+    return claimVeteranDetermination(msg.messageId, msg.userId);
+  });
+
+  moduleSocket.register("untappedPotentialClaim", async (msg) => {
+    if (!game.user.isGM) return null;
+    const { claimUntappedPotential } =
+      await import("../talent-automations/untapped-potential.mjs");
+    return claimUntappedPotential(msg.messageId, msg.userId);
+  });
+
   // --- RPC: Player -> GM (shaken choice resolution) ---
   moduleSocket.register("shakenResolve", async (msg) => {
     if (!game.user.isGM) return;

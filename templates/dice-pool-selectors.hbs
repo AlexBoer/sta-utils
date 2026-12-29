@@ -89,5 +89,11 @@
       <label class="tracktitle" for="usingReservePower">{{localize 'sta-utils.dicePool.useReservePower'}}</label>
       <input type="checkbox" name="usingReservePower" id="usingReservePower" {{#if reservePowerChecked}}checked{{/if}}>
     </div>
+    {{#if showReservePowerForAction}}
+    <div class="row">
+      <label class="tracktitle" for="reservePowerForAction">{{localize 'sta-utils.dicePool.reservePowerForAction'}}</label>
+      <input type="checkbox" name="reservePowerForAction" id="reservePowerForAction" {{#if reservePowerForActionChecked}}checked{{/if}}>
+    </div>
+    {{/if}}
   </div>
 </div>

@@ -15,7 +15,6 @@ import {
   isActionChooserEnabled,
   isActionChooserAsTabEnabled,
   isPersonalThreatEnabled,
-  isShakenHouseRuleEnabled,
 } from "../core/settings.mjs";
 import { MODULE_ID } from "../core/constants.mjs";
 import {
@@ -51,7 +50,7 @@ import {
 import { installMobileMode } from "../mobile-sheet/mobile-mode.mjs";
 import { installLcarsSheetMode } from "../lcars-sheet/lcars-mode.mjs";
 import { installConfigureStressBarButton } from "../personal-threat/index.mjs";
-import { rollShakenHouseRule } from "../shaken/index.mjs";
+import { installShakenHouseRuleControl } from "../shaken/sheet-control.mjs";
 import { installLcarsAttackCalculatorButtons } from "../attack-calculator/sheet-hook.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1125,53 +1124,6 @@ function handleStarshipSheetRender(app, root) {
   if (root.querySelector?.(".starship-sheet.sta-lcars-sheet")) {
     _injectShieldBreakthroughMarkers(root);
   }
-}
-
-function installShakenHouseRuleControl(root, actor) {
-  const enabled = isShakenHouseRuleEnabled();
-  const shakenInput = root.querySelector(
-    'input[name="system.shaken"]',
-  );
-  const shakenField =
-    shakenInput?.closest(".big-row-column") ?? shakenInput?.parentElement;
-  const shakenLabel = shakenField?.querySelector(".tracktitle");
-  if (shakenInput) {
-    shakenInput.hidden = enabled;
-    shakenInput.disabled = enabled;
-  }
-  if (shakenLabel) shakenLabel.hidden = enabled;
-
-  const existingButton = root.querySelector(
-    ".sta-utils-shaken-house-rule-button",
-  );
-  if (!enabled || !actor.isOwner || !shakenField) {
-    existingButton?.remove();
-    return;
-  }
-  if (existingButton) return;
-
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className =
-    "check-button btn attribute sta-utils-shaken-house-rule-button";
-  button.textContent = t("sta-utils.shaken.checkButton");
-  button.title = t("sta-utils.shaken.checkTooltip");
-  button.setAttribute("aria-label", button.title);
-
-  button.addEventListener("click", async (event) => {
-    event.preventDefault();
-    button.disabled = true;
-    try {
-      await rollShakenHouseRule(actor);
-    } catch (error) {
-      console.error(`${MODULE_ID} | Shaken house-rule check failed`, error);
-      ui.notifications?.error(t("sta-utils.shaken.checkFailed"));
-    } finally {
-      if (button.isConnected) button.disabled = false;
-    }
-  });
-
-  shakenField.appendChild(button);
 }
 
 /**

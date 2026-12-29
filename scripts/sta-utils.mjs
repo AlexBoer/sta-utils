@@ -51,6 +51,7 @@ import {
   getSceneTraitItems,
   getWorldTraitItems,
 } from "./launcher/index.mjs";
+import { bindTraitReordering, moveTrait, reorderTraitItems, transferTraitItem } from "./launcher/trait-order.mjs";
 
 import {
   installStressMonitoringHook,
@@ -850,10 +851,15 @@ Hooks.once("ready", async () => {
     openWorldTraits: openWorldTraitsSheet,
     cleanupSceneTraitActors: openSceneTraitCleanupDialog,
     openTraitsDialog,
+    refreshTraitsDialog,
     getSceneTraitsActor: getActiveSceneTraitsActor,
     getWorldTraitsActor: getWorldTraitActor,
     getSceneTraitItems,
     getWorldTraitItems,
+    bindTraitReordering,
+    moveTrait,
+    reorderTraitItems,
+    transferTraitItem,
     triggerShaken: triggerManualShaken,
     openStressReset: openStressResetDialog,
     applyStressReset: applyGroupStressReset,

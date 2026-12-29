@@ -1,6 +1,7 @@
 import { MODULE_ID } from "../core/constants.mjs";
 import { t } from "../core/i18n.mjs";
 import { getSceneTraitsActor } from "../trait-tokens/proxy-actor.mjs";
+import { bindTraitReordering, moveTrait, reorderTraitItems, sortTraitItems, transferTraitItem } from "./trait-order.mjs";
 
 const fapi = foundry.applications.api;
 const OFFICERS_LOG_MODULE_ID = "sta-officers-log";
@@ -133,19 +134,17 @@ export async function getWorldTraitActor() {
 export function getSceneTraitItems() {
   const actor = getActiveSceneTraitsActor();
   if (!actor) return [];
-  return Array.from(actor.items ?? [])
+  return sortTraitItems(Array.from(actor.items ?? [])
     .filter((item) => item?.type === "trait")
-    .filter((item) => game.user?.isGM || isTraitVisible(item))
-    .sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? "")));
+    .filter((item) => game.user?.isGM || isTraitVisible(item)));
 }
 
 export async function getWorldTraitItems() {
   const actor = await getWorldTraitActor();
   if (!actor) return [];
-  return Array.from(actor.items ?? [])
+  return sortTraitItems(Array.from(actor.items ?? [])
     .filter((item) => item?.type === "trait")
-    .filter((item) => game.user?.isGM || isTraitVisible(item))
-    .sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? "")));
+    .filter((item) => game.user?.isGM || isTraitVisible(item)));
 }
 
 function isTrackedTraitItem(item) {
@@ -372,6 +371,7 @@ class TraitsDialogApp extends fapi.HandlebarsApplicationMixin(
         isSceneTab: false,
         isWorldTab: false,
         simpleItems,
+        canReorder: Boolean(game.user?.isGM),
         hasSimpleItems: simpleItems.length > 0,
         noSimpleLabel: game.i18n.localize(
           "sta-officers-log.tracker.noSimpleTraits",
@@ -410,6 +410,7 @@ class TraitsDialogApp extends fapi.HandlebarsApplicationMixin(
       hasSceneItems: sceneItems.length > 0,
       hasWorldItems: worldItems.length > 0,
       canRevealTraits: canRevealTraits(),
+      canReorder: Boolean(game.user?.isGM),
       canCreateSceneTrait: Boolean(game.user?.isGM && sceneTraitActor),
       canCreateWorldTrait: Boolean(game.user?.isGM && worldTraitActor),
       noSceneLabel: t("sta-utils.launcher.traitsDialog.noSceneTraits"),
@@ -426,6 +427,26 @@ class TraitsDialogApp extends fapi.HandlebarsApplicationMixin(
       root.classList.contains("is-simple-traits-mode");
 
     this._restoreScrollState(root);
+
+    if (game.user?.isGM) {
+      bindTraitReordering(root, async (kind, source, target, after) => {
+        this._saveScrollState();
+        if (kind === "simple") {
+          const ordered = moveTrait(getSimpleTraitsList(), source, target, after);
+          if (ordered) await game.settings.set(OFFICERS_LOG_MODULE_ID, OFFICERS_LOG_SIMPLE_TRAITS_SETTING, ordered);
+        } else {
+          await reorderTraitItems(source, target, after);
+        }
+      }, (error) => {
+        console.error(`${MODULE_ID} | Failed to reorder traits`, error);
+        ui.notifications?.error?.(t("sta-utils.launcher.traitsDialog.reorderFailed"));
+      }, async (source, from, to) => {
+        const sceneActor = getActiveSceneTraitsActor();
+        const worldActor = await getWorldTraitActor();
+        await transferTraitItem(source, from === "scene" ? sceneActor : worldActor,
+          to === "scene" ? sceneActor : worldActor, to === "world");
+      });
+    }
 
     try {
       if (_traitsDialogContextMenu?.element) {

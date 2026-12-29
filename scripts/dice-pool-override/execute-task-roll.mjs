@@ -5,8 +5,8 @@
  * (actor-sheet dice-pool-override) and the Action Chooser's `_handleAction`
  * need:
  *
- *   • Fold Reserve Power into determination (non-ship-assist: character leg;
- *     ship-assist: ship leg only via the split-assist path).
+ *   • Fold Reserve Power into determination unless it is spent on the action
+ *     (non-ship-assist: character leg; ship-assist: ship leg only).
  *   • Route to `rollTask`, `rollNPCTask`, or the manual split-assist path
  *     depending on whether ship-assist is active and whether middleware set
  *     per-leg overrides (`shipDicePool`, `shipComplicationRange`, etc.).
@@ -165,8 +165,10 @@ export async function executeTaskRoll(
   }
 
   /* ---- Fold Reserve Power ---- */
+  const reservePowerForCritical =
+    taskData.usingReservePower && !taskData.reservePowerForAction;
   // Non-ship-assist → acts exactly like Determination on the character.
-  if (!isShipAssist && taskData.usingReservePower) {
+  if (!isShipAssist && reservePowerForCritical) {
     taskData.usingDetermination = true;
   }
 
@@ -175,7 +177,7 @@ export async function executeTaskRoll(
   // the ship leg (the system's rollNPCTask doesn't support this).
   if (
     isShipAssist &&
-    taskData.usingReservePower &&
+    reservePowerForCritical &&
     taskData.shipDicePool == null
   ) {
     taskData.shipDicePool = 1;
@@ -377,7 +379,8 @@ async function _splitAssistRoll(staRoll, taskData) {
       complicationRange: shipComplication,
       dicePool: shipDicePool,
       usingFocus: true,
-      usingDetermination: taskData.usingReservePower,
+      usingDetermination:
+        taskData.usingReservePower && !taskData.reservePowerForAction,
       selectedAttributeValue: 0,
       selectedDisciplineValue: 0,
     };

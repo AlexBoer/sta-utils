@@ -5714,6 +5714,31 @@ input.selector.attribute.sta-fatigued-attribute {
   }
 }
 
+.sta-utils-talent-automation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sta-utils-talent-automation-grid.has-multiple {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sta-utils-talent-automation-grid
+  > .sta-utils-talent-automation-full-width {
+  grid-column: 1 / -1;
+}
+
+.sta-utils-faith-of-the-heart-btn,
+.sta-utils-veteran-btn,
+.sta-utils-untapped-btn {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
 .sta-utils-momentum-spend-btn:disabled,
 .sta-utils-momentum-spend-btn-small:disabled {
   opacity: 0.35;
@@ -6522,7 +6547,9 @@ input.selector.attribute.sta-fatigued-attribute {
   cursor: pointer;
   transition: filter 0.15s ease, opacity 0.15s ease;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
   width: 125px;
 
   &[data-type="minor"] { background: var(--ac-minor-tab); }
@@ -7433,6 +7460,38 @@ input.selector.attribute.sta-fatigued-attribute {
   margin: 0;
   font-size: 0.9em;
   color: var(--card-text, #ccc);
+}
+
+.starship-sheet .big-row.sta-utils-shaken-row {
+  flex-wrap: wrap;
+}
+
+.starship-sheet .big-row.sta-utils-shaken-row > .big-row-column {
+  min-width: min-content;
+}
+
+.starship-sheet .big-row .big-row-column.sta-utils-shaken-field {
+  flex: 1 0 max-content;
+  gap: 2px;
+}
+
+/* The dynamically injected LCARS stylesheet is unlayered and otherwise wins. */
+.starship-sheet .big-row .sta-utils-shaken-field > .sta-utils-shaken-house-rule-button,
+.starship-sheet .big-row .sta-utils-shaken-field > .sta-utils-shaken-house-rule-roll {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  border-width: 0 8px !important;
+}
+
+.starship-sheet .big-row .sta-utils-shaken-field > .sta-utils-shaken-house-rule-button:has(+ .sta-utils-shaken-house-rule-roll) {
+  border-width: 2px !important;
+  border-radius: 999px 0 0 999px !important;
+}
+
+.starship-sheet .big-row .sta-utils-shaken-field > .sta-utils-shaken-house-rule-button + .sta-utils-shaken-house-rule-roll {
+  margin-left: -2px !important;
+  border-width: 2px !important;
+  border-radius: 0 999px 999px 0 !important;
 }
 
 .sta-utils-shaken-roll-summary {
@@ -11235,6 +11294,10 @@ input.selector.attribute.sta-fatigued-attribute {
     text-decoration-thickness: 1px;
   }
 }
+
+.sta-traits-dialog-row.trait-drop-before { box-shadow: inset 0 2px var(--color-border-highlight, #89cfff); }
+.sta-traits-dialog-row.trait-drop-after { box-shadow: inset 0 -2px var(--color-border-highlight, #89cfff); }
+.sta-traits-tab.trait-drop-before { box-shadow: inset 0 2px var(--color-border-highlight, #89cfff); }
 
 .sta-traits-img {
   width: 24px;

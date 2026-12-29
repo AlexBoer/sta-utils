@@ -240,6 +240,7 @@ const actions = [
       discipline: "conn",
       difficulty: 1,
       shipAssist: { system: "engines", department: "conn" },
+      reservePowerForAction: true,
     },
     momentumCost: 0,
     callback: sendActionChat,

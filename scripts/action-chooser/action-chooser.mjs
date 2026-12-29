@@ -2081,6 +2081,8 @@ async function buildTaskData(actor, rollTemplate, { defaultStarshipId } = {}) {
     starships: visibleStarships,
     selectedStarshipId: resolvedStarshipId,
     shipAssistDefault: !!rollTemplate.shipAssist,
+    showReservePowerForAction: true,
+    reservePowerForActionChecked: !!rollTemplate.reservePowerForAction,
     systems,
     departments,
   });
@@ -2133,6 +2135,7 @@ async function buildTaskData(actor, rollTemplate, { defaultStarshipId } = {}) {
   const usingDedicatedFocus = formData.get("usingDedicatedFocus") === "on";
   let usingDetermination = formData.get("usingDetermination") === "on";
   const usingReservePower = formData.get("usingReservePower") === "on";
+  const reservePowerForAction = formData.get("reservePowerForAction") === "on";
 
   // When a value is selected via the officers-log dropdown, treat as determination
   if (determinationValueId) usingDetermination = true;
@@ -2180,6 +2183,7 @@ async function buildTaskData(actor, rollTemplate, { defaultStarshipId } = {}) {
     usingDedicatedFocus,
     usingDetermination,
     usingReservePower,
+    reservePowerForAction,
     complicationRange,
   };
 

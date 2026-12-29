@@ -6,9 +6,9 @@
       <span>{{simpleTitle}}</span>
     </div>
     {{#if hasSimpleItems}}
-    <ul class="sta-traits-list">
+    <ul class="sta-traits-list" {{#if canReorder}}data-trait-list="simple"{{/if}}>
       {{#each simpleItems}}
-      <li class="sta-traits-dialog-row">
+      <li class="sta-traits-dialog-row" {{#if ../canReorder}}draggable="true" tabindex="0" data-trait-key="{{this.name}}" title="{{localize "sta-utils.launcher.traitsDialog.reorderHint"}}" aria-label="{{this.name}}. {{localize "sta-utils.launcher.traitsDialog.reorderHint"}}"{{/if}}>
         <img class="sta-traits-img" src="{{this.img}}" alt="" aria-hidden="true">
         <span class="sta-traits-name">{{this.name}}</span>
       </li>
@@ -26,6 +26,7 @@
       class="sta-traits-tab{{#if isSceneTab}} is-active{{/if}}"
       data-action="switch-tab"
       data-tab="sceneTraits"
+      {{#if canCreateSceneTrait}}data-trait-destination="scene"{{/if}}
       role="tab"
       aria-selected="{{#if isSceneTab}}true{{else}}false{{/if}}">
       <i class="fa-solid fa-note-sticky"></i>
@@ -35,6 +36,7 @@
       class="sta-traits-tab{{#if isWorldTab}} is-active{{/if}}"
       data-action="switch-tab"
       data-tab="worldTraits"
+      {{#if canCreateWorldTrait}}data-trait-destination="world"{{/if}}
       role="tab"
       aria-selected="{{#if isWorldTab}}true{{else}}false{{/if}}">
       <i class="fa-solid fa-globe"></i>
@@ -52,9 +54,9 @@
       </button>
     </div>
     {{#if hasSceneItems}}
-    <ul class="sta-traits-list">
+    <ul class="sta-traits-list" {{#if canReorder}}data-trait-list="items" data-trait-scope="scene"{{/if}}>
       {{#each sceneItems}}
-      <li class="sta-traits-dialog-row{{#unless this.isVisible}} is-hidden-for-players{{/unless}}" draggable="true" data-uuid="{{this.uuid}}" data-visible="{{#if this.isVisible}}true{{else}}false{{/if}}">
+      <li class="sta-traits-dialog-row{{#unless this.isVisible}} is-hidden-for-players{{/unless}}" draggable="true" data-uuid="{{this.uuid}}" data-visible="{{#if this.isVisible}}true{{else}}false{{/if}}" {{#if ../canReorder}}tabindex="0" data-trait-key="{{this.uuid}}" title="{{localize "sta-utils.launcher.traitsDialog.moveHint"}}" aria-label="{{this.name}}. {{localize "sta-utils.launcher.traitsDialog.moveHint"}}"{{/if}}>
         <img class="sta-traits-img" src="{{this.img}}" alt="" aria-hidden="true">
         <span class="sta-traits-name"{{#if this.descriptionTooltip}} data-tooltip="{{this.descriptionTooltip}}" data-tooltip-direction="UP"{{/if}}>{{this.name}}</span>
         {{#if ../canRevealTraits}}
@@ -88,9 +90,9 @@
       </button>
     </div>
     {{#if hasWorldItems}}
-    <ul class="sta-traits-list">
+    <ul class="sta-traits-list" {{#if canReorder}}data-trait-list="items" data-trait-scope="world"{{/if}}>
       {{#each worldItems}}
-      <li class="sta-traits-dialog-row{{#unless this.isVisible}} is-hidden-for-players{{/unless}}" draggable="true" data-uuid="{{this.uuid}}" data-visible="{{#if this.isVisible}}true{{else}}false{{/if}}">
+      <li class="sta-traits-dialog-row{{#unless this.isVisible}} is-hidden-for-players{{/unless}}" draggable="true" data-uuid="{{this.uuid}}" data-visible="{{#if this.isVisible}}true{{else}}false{{/if}}" {{#if ../canReorder}}tabindex="0" data-trait-key="{{this.uuid}}" title="{{localize "sta-utils.launcher.traitsDialog.moveHint"}}" aria-label="{{this.name}}. {{localize "sta-utils.launcher.traitsDialog.moveHint"}}"{{/if}}>
         <img class="sta-traits-img" src="{{this.img}}" alt="" aria-hidden="true">
         <span class="sta-traits-name"{{#if this.descriptionTooltip}} data-tooltip="{{this.descriptionTooltip}}" data-tooltip-direction="UP"{{/if}}>{{this.name}}</span>
         {{#if ../canRevealTraits}}

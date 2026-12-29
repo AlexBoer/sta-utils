@@ -16,7 +16,7 @@
  * re-rolls automatically until a concrete result is obtained.
  *
  * When the manual Shaken house rule is enabled, threshold automation is
- * suppressed and ship-sheet buttons perform independent Structure checks.
+ * suppressed. Ship-sheet buttons post a choice card or roll a Structure check.
  */
 
 import { MODULE_ID } from "../core/constants.mjs";
@@ -278,22 +278,24 @@ async function _postBreachWarning(ship) {
  */
 async function _postShakenMessage(ship) {
   try {
-    const houseRule = isShakenHouseRuleEnabled();
-    const content = _buildChoiceHTML({ houseRule });
-    await ChatMessage.create({
-      content,
-      speaker: ChatMessage.getSpeaker({ actor: ship }),
-      flags: {
-        [MODULE_ID]: {
-          isShaken: true,
-          actorId: ship.id,
-          ...(houseRule ? { houseRuleShaken: true } : {}),
-        },
-      },
-    });
+    await _createShakenMessage(ship, isShakenHouseRuleEnabled());
   } catch (err) {
     console.error(`${MODULE_ID} | Shaken: failed to create chat message`, err);
   }
+}
+
+function _createShakenMessage(ship, houseRule, manual = false) {
+  return ChatMessage.create({
+    content: _buildChoiceHTML({ houseRule: houseRule || manual }),
+    speaker: ChatMessage.getSpeaker({ actor: ship }),
+    flags: {
+      [MODULE_ID]: {
+        isShaken: true,
+        actorId: ship.id,
+        ...(houseRule ? { houseRuleShaken: true } : {}),
+      },
+    },
+  });
 }
 
 /**
@@ -323,48 +325,48 @@ function _buildChoiceHTML({ houseRule = false, rollHTML = "" } = {}) {
 </div>`;
 }
 
+function _validateShip(ship) {
+  if (!ship?.isOwner) {
+    throw new Error("You do not have permission to use Shaken for this ship.");
+  }
+  if (ship.type !== "starship" && ship.type !== "smallcraft") {
+    throw new Error("Shaken requires a starship or small craft.");
+  }
+}
+
 /**
- * Roll the optional manual Shaken check for a ship owned by the current user.
- * The owner creates the roll message directly; no actor state is changed.
- *
+ * Post a manual Shaken choice card without changing the ship.
  * @param {Actor} ship
  * @returns {Promise<ChatMessage>}
  */
+export async function postShaken(ship) {
+  _validateShip(ship);
+  return _createShakenMessage(ship, isShakenHouseRuleEnabled(), true);
+}
+
 export async function rollShakenHouseRule(ship) {
   if (!isShakenHouseRuleEnabled()) {
     throw new Error("The manual Shaken house rule is disabled.");
   }
-  if (!ship?.isOwner) {
-    throw new Error("You do not have permission to roll Shaken for this ship.");
-  }
-  if (ship.type !== "starship" && ship.type !== "smallcraft") {
-    throw new Error("The Shaken check requires a starship or small craft.");
-  }
+  _validateShip(ship);
 
-  const structure = Number(ship.system?.systems?.structure?.value);
-  if (!Number.isFinite(structure)) {
+  const structureValue = ship.system?.systems?.structure?.value;
+  const structure = Number(structureValue);
+  if (structureValue == null || !Number.isFinite(structure)) {
     throw new Error(`Structure is unavailable for "${ship.name}".`);
   }
 
   const roll = await new Roll("1d20").evaluate();
   const rollHTML = _buildD20Rolls([{ total: roll.total }]);
-  const flags = {
-    [MODULE_ID]: {
-      isShaken: true,
-      actorId: ship.id,
-      houseRuleShaken: true,
-    },
-  };
-  const content =
-    roll.total > structure
-      ? _buildChoiceHTML({
-          houseRule: true,
-          rollHTML: `<p class="sta-utils-shaken-roll-summary">${tf("sta-utils.shaken.structureCheck", {
-            roll: roll.total,
-            structure,
-          })}</p>${rollHTML}`,
-        })
-      : `
+  const content = roll.total > structure
+    ? _buildChoiceHTML({
+        houseRule: true,
+        rollHTML: `<p class="sta-utils-shaken-roll-summary">${tf("sta-utils.shaken.structureCheck", {
+          roll: roll.total,
+          structure,
+        })}</p>${rollHTML}`,
+      })
+    : `
 <div class="sta-utils-chat-card sta-utils-chat-card--blue sta-utils-shaken-check-result">
   <h3>${t("sta-utils.shaken.structureHoldsTitle")}</h3>
   <p>${tf("sta-utils.shaken.structureHolds", {
@@ -377,7 +379,9 @@ export async function rollShakenHouseRule(ship) {
   return roll.toMessage({
     content,
     speaker: ChatMessage.getSpeaker({ actor: ship }),
-    flags,
+    flags: {
+      [MODULE_ID]: { isShaken: true, actorId: ship.id, houseRuleShaken: true },
+    },
   });
 }
 
