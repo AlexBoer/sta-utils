@@ -1,10 +1,14 @@
 import { MODULE_ID } from "../core/constants.mjs";
 import { t } from "../core/i18n.mjs";
-import { isShakenHouseRuleEnabled } from "../core/settings.mjs";
+import {
+  isShakenHouseRuleEnabled,
+  showShakenStructureRollButton,
+} from "../core/settings.mjs";
 import { postShaken, rollShakenHouseRule } from "./shaken.mjs";
 
 export function installShakenHouseRuleControl(root, actor) {
   const enabled = isShakenHouseRuleEnabled();
+  const showRollButton = enabled && showShakenStructureRollButton();
   const shakenInput = root.querySelector('input[name="system.shaken"]');
   const shakenField =
     shakenInput?.closest(".big-row-column") ?? shakenInput?.parentElement;
@@ -62,10 +66,10 @@ export function installShakenHouseRuleControl(root, actor) {
     addButton("sta-utils-shaken-house-rule-button", "sta-utils.shaken.postTooltip",
       postShaken, "sta-utils.shaken.checkFailed");
   }
-  if (enabled && !existingRollButton) {
+  if (showRollButton && !existingRollButton) {
     addButton("sta-utils-shaken-house-rule-roll", "sta-utils.shaken.structureTooltip",
       rollShakenHouseRule, "sta-utils.shaken.structureCheckFailed", true);
-  } else if (!enabled) {
+  } else if (!showRollButton) {
     existingRollButton?.remove();
   }
 }

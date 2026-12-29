@@ -65,6 +65,8 @@ const PIERCING_MODE_SETTING = "piercingMode";
 const PIERCING_FIRST_HIT_SETTING = "piercingFirstHit";
 const ENABLE_SPREAD_HOUSE_RULE_SETTING = "enableSpreadHouseRule";
 const ENABLE_SHAKEN_HOUSE_RULE_SETTING = "enableShakenHouseRule";
+const SHOW_SHAKEN_STRUCTURE_ROLL_BUTTON_SETTING =
+  "showShakenStructureRollButton";
 const SHOW_ADVANCED_CALCULATOR_SETTING = "showAdvancedCalculator";
 const DEFAULT_WARP_FORMULA_SETTING = "defaultWarpFormula";
 const STA_TOOLS_GM_ONLY_SETTING = "staToolsGmOnly";
@@ -757,6 +759,17 @@ export function registerSettings() {
     config: true,
     type: Boolean,
     default: false,
+    requiresReload: true,
+    group: GROUP_WORLD,
+  });
+
+  game.settings.register(MODULE_ID, SHOW_SHAKEN_STRUCTURE_ROLL_BUTTON_SETTING, {
+    name: t("sta-utils.settings.showShakenStructureRollButton.name"),
+    hint: t("sta-utils.settings.showShakenStructureRollButton.hint"),
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
     requiresReload: true,
     group: GROUP_WORLD,
   });
@@ -1555,6 +1568,17 @@ export function isShakenHouseRuleEnabled() {
   }
 }
 
+/** @returns {boolean} */
+export function showShakenStructureRollButton() {
+  try {
+    return Boolean(
+      game.settings.get(MODULE_ID, SHOW_SHAKEN_STRUCTURE_ROLL_BUTTON_SETTING),
+    );
+  } catch (_) {
+    return true;
+  }
+}
+
 /**
  * Returns the Actor document for the configured Group Ship, or null.
  * @returns {Actor|null}
@@ -1690,6 +1714,7 @@ function _installCollapsibleSections(tab) {
         PIERCING_FIRST_HIT_SETTING,
         ENABLE_SPREAD_HOUSE_RULE_SETTING,
         ENABLE_SHAKEN_HOUSE_RULE_SETTING,
+        SHOW_SHAKEN_STRUCTURE_ROLL_BUTTON_SETTING,
       ],
     },
     {

@@ -472,7 +472,11 @@
       },
       "enableShakenHouseRule": {
         "name": "Enable Manual Shaken House Rule",
-        "hint": "Disable automatic 50% Shaken and 25% breach alerts. Owners and the GM can use ship sheet buttons to post a Shaken card or roll a Structure check. Requires a world reload when changed."
+        "hint": "Disable automatic 50% Shaken and 25% breach alerts. Owners and the GM can use a ship sheet button to post a Shaken card. Requires a world reload when changed."
+      },
+      "showShakenStructureRollButton": {
+        "name": "Show Shaken Structure Roll Button",
+        "hint": "Show the d20 button beside the Shaken button. The button rolls against the ship's Structure to avoid Shaken and requires the Manual Shaken House Rule. Requires a world reload when changed."
       },
       "showAdvancedCalculator": {
         "name": "Show Advanced Calculator Button",
